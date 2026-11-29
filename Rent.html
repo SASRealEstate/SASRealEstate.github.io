@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+G3hIW9Y0g0wEbzuk5UHH8261cMzYozPBqsnQAvSf38=' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-S0va7tusBe+/IGXCZHsgLqla8HgMqvrXDTfMV4NVaOY=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+G3hIW9Y0g0wEbzuk5UHH8261cMzYozPBqsnQAvSf38=' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-9Vn1FXfMsf2VEhWFtoKTprm/y2818ugr3C2tyD5zG/w=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link rel="icon" href="Logo.png" type="image/png">
@@ -236,8 +236,10 @@
 
 <script>
   var RentMap = L.map('RentMap').setView([18.275406366370408, 42.59176906998552], 13);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    referrerPolicy: 'origin',
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
   }).addTo(RentMap);
 
   var officeMarker = L.marker([18.275406366370408, 42.59176906998552]).addTo(RentMap)

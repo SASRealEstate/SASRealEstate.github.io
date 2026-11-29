@@ -112,3 +112,10 @@ References: https://developers.google.com/apps-script/reference/drive/file#getTh
 ### Gallery correction — 29 November 2026
 
 The manual gallery now lists all image files through metadata paging and automatically loads every page. A missing, invalid or oversized Drive thumbnail never removes the image from this list. Visible previews load through an administrator-authenticated action with two concurrent requests, falling back to the original JPEG/PNG/WebP (up to 20 MiB) when Drive has no usable thumbnail. Original images are compressed in the browser before cover submission. Unpreviewable formats remain listed with a link to the original Drive file and the screenshot-upload alternative. Videos are excluded; users upload their own screenshots. No new Firestore permissions are needed for this correction, but the updated complete Apps Script must be redeployed with the frontend.
+
+
+## OpenStreetMap tile policy correction — 29 November 2026
+
+The public map layers explicitly use Leaflet's `referrerPolicy: 'origin'` so tile requests identify the website without sending page paths/query strings. The document-wide `no-referrer` policy remains for other requests. The layers now use the required canonical `https://tile.openstreetmap.org/{z}/{x}/{y}.png` endpoint and display linked OpenStreetMap copyright attribution. No proxy, alternate blocked hostname, cache bypass or bulk prefetch is introduced. One diagnostic request for the current office viewport tile, with the real website origin, returned HTTP 200 and a PNG. Browser rendering and provider/network-specific blocks are not guaranteed by that HTTP check.
+
+Provider policy: https://operations.osmfoundation.org/policies/tiles/
