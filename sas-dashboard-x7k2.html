@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-YIDiJV08Xe6q0k6mdhpgGk58uv7eT4GoVRqziwK04jw=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' 'sha256-zgNAD0y7VuAXq0Q3yHRU60aSKq+pktnZ0S5jE0gpaNw=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
@@ -24,6 +24,8 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="rental-thumbnail-common.js"></script>
+<link rel="stylesheet" href="rental-thumbnails.css">
 <script src="searchable-address.js"></script>
 <link rel="stylesheet" href="searchable-address.css">
 <script src="data/saudi-addresses.js"></script>
@@ -400,6 +402,21 @@ button{ cursor:pointer; border:none; }
 
     <div class="tabs" id="modeTabs"></div>
 
+    <section id="thumbnailsSection" class="panel" style="display:none;" aria-labelledby="thumbnailHeading">
+      <h2 id="thumbnailHeading">أغلفة شقق الإيجار</h2>
+      <p>اختر صورة الغلاف يدويًا لكل شقة، ثم اعتمدها لتظهر للزبائن. يمكنك اختيار الغلاف للنشط والمؤرشف، وأثناء رفع الصور أيضًا.</p>
+      <div class="thumbnail-toolbar">
+        <label>العروض <select id="thumbnailListingStatus"><option value="active">النشط فقط</option><option value="archived">المؤرشف فقط</option><option value="all">الكل</option></select></label>
+        <label>الأغلفة <select id="thumbnailReviewStatus"><option value="all">الكل</option><option value="pending">بانتظار الاعتماد</option><option value="approved">معتمد</option><option value="missing">بدون غلاف</option><option value="needs_attention">يحتاج مراجعة</option></select></label>
+        <label>رقم العرض <input id="thumbnailOfferSearch" type="text" inputmode="numeric" maxlength="30" placeholder="الكل"></label>
+        <button type="button" id="thumbnailStop" disabled>إيقاف الاعتماد بعد العرض الحالي</button>
+        <button type="button" id="thumbnailApproveVisible">اعتماد المقترحات الظاهرة</button>
+        <button type="button" id="thumbnailReload">تحديث</button>
+      </div>
+      <p id="thumbnailProgress" role="status" aria-live="polite"></p>
+      <div id="thumbnailGrid" class="thumbnail-grid"></div>
+    </section>
+
     <div id="listingsSection">
 
       <div class="tabs" id="categoryTabs"></div>
@@ -707,7 +724,12 @@ function fileToBase64(file){
   });
 }
 
-async function uploadPhotosForListing(listingNumber, fileList, statusEl, urlInputEl){
+async function uploadPhotosForListing(listingNumber, fileList, statusEl, urlInputEl, thumbnailIndex = null){
+  const uploadCategory = currentCategory;
+  const uploadScope = listingNumberScope();
+  const uploadDocId = editingDocId || listingDocumentId(listingNumber);
+  const uploadVersion = categorySwitchVersion;
+  const uploadUid = auth.currentUser?.uid;
   if (!listingNumber){
     statusEl.textContent = "أدخل رقم العرض أولًا";
     statusEl.className = "status-msg err";
@@ -742,16 +764,19 @@ async function uploadPhotosForListing(listingNumber, fileList, statusEl, urlInpu
       data: await fileToBase64(f)
     })));
 
+    const thumbnailImage = thumbnailIndex === null ? "" : await window.prepareRentalCover(Array.from(fileList)[thumbnailIndex]);
+    if (auth.currentUser?.uid !== uploadUid || categorySwitchVersion !== uploadVersion || editingDocId !== uploadDocId) throw new Error("تم تغيير العرض، أعد الرفع من العرض المطلوب.");
     const res = await fetch(PHOTO_UPLOAD_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(), category: listingNumberScope() === "workers" ? "workers" : currentCategory, listingNumber: String(listingNumber), listingDocId: editingDocId || listingDocumentId(listingNumber), rentalSection: listingNumberScope() === "workers" ? "غرف العمال" : "شقق للإيجار", files })
+      body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(), category: uploadScope === "workers" ? "workers" : uploadCategory, listingNumber: String(listingNumber), listingDocId: uploadDocId, rentalSection: uploadScope === "workers" ? "غرف العمال" : "شقق للإيجار", files, thumbnailImage, thumbnailIndex })
     });
     const result = await res.json();
 
+    if (auth.currentUser?.uid !== uploadUid || categorySwitchVersion !== uploadVersion || editingDocId !== uploadDocId) return;
     if (result.success){
       urlInputEl.value = result.folderUrl;
-      statusEl.textContent = "تم الرفع بنجاح ✔";
+      statusEl.textContent = result.thumbnailWarning || (result.thumbnailSaved ? "تم الرفع وحفظ الغلاف ✔" : "تم الرفع بنجاح ✔");
       statusEl.className = "status-msg ok";
     } else {
       statusEl.textContent = "خطأ: " + (result.error || "غير معروف");
@@ -766,43 +791,50 @@ async function uploadPhotosForListing(listingNumber, fileList, statusEl, urlInpu
 
 function showPhotoPreview(fileList, previewWrap, statusEl, urlInputEl, fileInputEl){
   const files = Array.from(fileList);
-  previewWrap.innerHTML = "";
+  if (previewWrap.releasePreview) previewWrap.releasePreview();
+  previewWrap.replaceChildren();
   statusEl.textContent = "";
   statusEl.className = "status-msg";
-
-  files.forEach(f => {
-    const el = document.createElement(f.type.startsWith("video/") ? "video" : "img");
-    el.src = URL.createObjectURL(f);
-    if (el.tagName === "VIDEO"){ el.muted = true; el.preload = "metadata"; }
-    el.className = "photo-preview-thumb";
-    previewWrap.appendChild(el);
+  const urls = [];
+  previewWrap.releasePreview = () => { urls.splice(0).forEach(url => URL.revokeObjectURL(url)); };
+  let thumbnailIndex = null;
+  const canChooseCover = userRole === "admin" && currentCategory === "rent" && listingNumberScope() !== "workers";
+  if (canChooseCover){
+    const note = document.createElement("p");
+    note.textContent = "اختر صورة الغلاف أثناء الرفع (اختياري)، أو اخترها لاحقًا من شاشة الأغلفة. متاح للنشط والمؤرشف.";
+    previewWrap.appendChild(note);
+    const unchanged = document.createElement("label");
+    const radio = document.createElement("input"); radio.type = "radio"; radio.name = "uploadCoverChoice"; radio.checked = true;
+    radio.addEventListener("change", () => { thumbnailIndex = null; });
+    unchanged.append(radio, document.createTextNode("بدون تغيير الغلاف")); previewWrap.appendChild(unchanged);
+  }
+  files.forEach((f, index) => {
+    const choice = document.createElement("div"); choice.className = "thumbnail-upload-choice";
+    const video = f.type.startsWith("video/");
+    const media = document.createElement(video ? "video" : "img");
+    const url = URL.createObjectURL(f); urls.push(url); media.src = url;
+    if (video){ media.muted = true; media.preload = "metadata"; }
+    media.className = "photo-preview-thumb"; choice.appendChild(media);
+    if (canChooseCover && !video){
+      const label = document.createElement("label");
+      const radio = document.createElement("input"); radio.type = "radio"; radio.name = "uploadCoverChoice";
+      radio.addEventListener("change", () => { thumbnailIndex = index; });
+      label.append(radio, document.createTextNode("صورة الغلاف")); choice.appendChild(label);
+    }
+    previewWrap.appendChild(choice);
   });
-
-  const actions = document.createElement("div");
-  actions.className = "photo-preview-actions";
-
-  const confirmBtn = document.createElement("button");
-  confirmBtn.type = "button";
-  confirmBtn.className = "btn-save";
+  const actions = document.createElement("div"); actions.className = "photo-preview-actions";
+  const confirmBtn = document.createElement("button"); confirmBtn.type = "button"; confirmBtn.className = "btn-save";
   confirmBtn.textContent = "تأكيد رفع " + files.length + " ملف";
-  confirmBtn.addEventListener("click", () => {
+  confirmBtn.addEventListener("click", async () => {
     const listingNumber = document.getElementById("f_id").value.trim();
-    previewWrap.innerHTML = "";
-    uploadPhotosForListing(listingNumber, fileList, statusEl, urlInputEl);
+    confirmBtn.disabled = true; cancelBtn.disabled = true;
+    try { await uploadPhotosForListing(listingNumber, fileList, statusEl, urlInputEl, thumbnailIndex); }
+    finally { previewWrap.releasePreview(); previewWrap.replaceChildren(); fileInputEl.value = ""; }
   });
-
-  const cancelBtn = document.createElement("button");
-  cancelBtn.type = "button";
-  cancelBtn.className = "btn-cancel";
-  cancelBtn.textContent = "إلغاء";
-  cancelBtn.addEventListener("click", () => {
-    previewWrap.innerHTML = "";
-    fileInputEl.value = "";
-  });
-
-  actions.appendChild(confirmBtn);
-  actions.appendChild(cancelBtn);
-  previewWrap.appendChild(actions);
+  const cancelBtn = document.createElement("button"); cancelBtn.type = "button"; cancelBtn.className = "btn-cancel"; cancelBtn.textContent = "إلغاء";
+  cancelBtn.addEventListener("click", () => { previewWrap.releasePreview(); previewWrap.replaceChildren(); fileInputEl.value = ""; });
+  actions.append(confirmBtn, cancelBtn); previewWrap.appendChild(actions);
 }
 
 function updatePhotoUploadAvailability(){
@@ -1228,6 +1260,8 @@ if (window.auth){
       document.getElementById("loginPassword").value = "";
       ["listingsTableBody", "ownersList", "brokersList", "requestsList", "bankRepsList"]
         .forEach(id => document.getElementById(id)?.replaceChildren());
+      document.getElementById("photoPreviewWrap")?.releasePreview?.();
+      window.RentalThumbnailAdmin?.clear();
       allBankReps = [];
       allOwners = [];
       allBrokers = [];
@@ -1297,6 +1331,7 @@ function renderModeTabs(){
   wrap.innerHTML = "";
   const modes = [
     {key:"listings", label:"العروض", icon:"fa-building"},
+    {key:"thumbnails", label:"أغلفة شقق الإيجار", icon:"fa-image"},
     {key:"owners", label:"الملاك", icon:"fa-users"},
     {key:"brokers", label:"الوسطاء", icon:"fa-handshake"},
     {key:"requests", label:"طلبات العقار", icon:"fa-inbox"},
@@ -1313,6 +1348,7 @@ function renderModeTabs(){
 
 async function switchMode(mode){
   if (userRole === "broker") mode = "listings";
+  if (mode !== "thumbnails") window.RentalThumbnailAdmin?.stop();
   currentMode = mode;
   renderModeTabs();
   document.getElementById("listingsSection").style.display = mode === "listings" ? "block" : "none";
@@ -1320,6 +1356,8 @@ async function switchMode(mode){
   document.getElementById("brokersSection").style.display = mode === "brokers" ? "block" : "none";
   document.getElementById("requestsSection").style.display = mode === "requests" ? "block" : "none";
   document.getElementById("bankRepsSection").style.display = mode === "bankReps" ? "block" : "none";
+  document.getElementById("thumbnailsSection").style.display = mode === "thumbnails" ? "block" : "none";
+  if (mode === "thumbnails") await window.RentalThumbnailAdmin.open();
   if (mode === "owners"){
     renderOwnerCategoryFilter();
     await Promise.all([loadAllOwners(), loadLinkIndexes()]);
@@ -1531,6 +1569,7 @@ function suggestNextId(){
 /* ============ النموذج (ديناميكي حسب الفئة) ============ */
 
 function renderFormFields(){
+  document.getElementById("photoPreviewWrap")?.releasePreview?.();
   const wrap = document.getElementById("formFields");
   wrap.innerHTML = "";
   cat().fields.forEach(f => {
@@ -1991,6 +2030,9 @@ function addRentPaymentRow(rentType, option = {}){
 }
 
 function resetForm(){
+  const photoPreview = document.getElementById("photoPreviewWrap");
+  photoPreview?.releasePreview?.();
+  photoPreview?.replaceChildren();
   resetLocationAddress();
   editingDocId = null;
   editingOriginalLocation = "";
@@ -3986,5 +4028,6 @@ async function sendRequestToBanks(docId, d){
 
 </script>
 
+<script src="rental-thumbnail-admin.js"></script>
 </body>
 </html>
