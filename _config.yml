@@ -1,0 +1,4 @@
+exclude:
+  - security
+  - README.md
+  - SECURITY.md

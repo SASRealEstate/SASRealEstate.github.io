@@ -1,0 +1,82 @@
+# Security audit — 26 November 2026
+
+## Changes implemented in the repository
+
+- Removed the shared secret from dashboard source and sent Firebase ID tokens on all Apps Script requests. The old secret remains in Git history and must be treated as compromised.
+- Added `security/AppsScriptGuard.gs` for server authorization, ownership checks for broker uploads, per-user request throttling, media signature and size checks, Google Maps redirect restrictions, and bank distribution using stored requests and active representatives. It must be installed in the existing Apps Script project.
+- Escaped owner/broker document IDs and customer request counts in dashboard HTML.
+- Unsubscribed data listeners and cleared dashboard forms, tables and cached records on sign-out. Added an account check after asynchronous role lookup.
+- Added a Content Security Policy and no-referrer policy to HTML pages. Approved inline scripts and existing inline event handlers are hashed. Run `python security/refresh-csp.py` whenever inline scripts or event handlers change. Inline styles remain enabled for the existing UI.
+- Added explicit `noopener noreferrer` to links opening a new tab.
+- Added form length, numeric, Saudi mobile and identity-format checks and a duplicate-submit guard. Request and customer writes now commit together in a Firestore batch. These browser checks improve input handling; enforcement against direct API requests requires server-side validation.
+- Updated Leaflet 1.9.3 to 1.9.4. Firebase compat 9.23.0 and Three.js 0.160.0 remain pinned pending a separately verified SDK migration.
+- Disabled the experimental development overlay, removed references to missing `script.js`, and added noindex metadata to administration, request and experimental pages.
+- Added ignore patterns for local configuration, credentials, databases and logs. Added Jekyll exclusions for the security directory and documentation. Verify these exclusions if deployment uses a custom publishing workflow.
+
+## Required Apps Script deployment
+
+For a complete replacement, use `security/AppsScriptComplete.gs` as the sole script instead of merging the guard. It includes all authentication, upload, address and email helpers, the existing Drive parent folder ID, and an `authorizeServices()` helper for granting permissions without sending email. Keep `GEOAPIFY_API_KEY` in Script Properties. Avoid installing both the complete file and the standalone guard because they define the same functions. The upload folder names preserve `شقة <number>` for rent and use `عقار <number>` and `أرض <number>` for the other categories.
+
+1. Open the existing Apps Script project serving `PHOTO_UPLOAD_URL`.
+2. Replace its existing `doPost(e)` with the `doPost(e)` in `security/AppsScriptGuard.gs`. Paste the other functions and constants from that file into the same project. Keep the existing `uploadPhotos`, `sendToBanks`, `extractCoords`, `buildFinancingEmailBody` and `jsonResponse` helpers. Remove the old shared-secret check.
+3. Deploy a new version of the existing deployment. Install this update together with the updated dashboard. The updated dashboard omits the former secret, so an older deployment that requires it will reject uploads, geocoding and bank sends until updated.
+4. Test an administrator upload, broker upload to their own property, broker denial for another property, map resolution, and bank distribution. A signed-out direct call must fail. Perform the email test only when you intend to send a real request.
+
+The guard verifies credentials through Firebase Authentication and accesses Firestore as the caller. Database rules must protect administrator records, broker identity links and bank recipients against unauthorized writes. Rate limiting uses Apps Script CacheService and is best-effort because cache entries can be evicted. Internet-scale throttling and unauthenticated flood protection require an edge service or a dedicated backend.
+
+## Firebase work pending access to deployed rules
+
+No Firestore or Storage rules, service-account credentials, Firebase deployment configuration, or live Apps Script source were present in this checkout. Live authorization has therefore not been verified.
+
+- Obtain the deployed Firestore rules before applying a replacement. Deny public reads of `propertyRequests`, `customers`, `owners`, `brokers`, `bankReps` and administrator records, except the narrow authenticated lookups required by the dashboard.
+- Restrict administrator and broker identity-link changes to administrators. Broker writes must preserve ownership and protected fields.
+- The public request form must remain available without sign-in. Public writes to phone-keyed customer records cannot establish that the submitter owns that phone number. Move customer matching/count updates behind a validated server submission endpoint. Apply request size, schema, financing-field and rate limits there, with App Check or CAPTCHA verified by the server. Keep request numbering and associated writes atomic there.
+- Public listing pages currently load entire listing collections, then hide archived records in the browser. Archived documents and any sensitive fields in those collections may remain retrievable. Use a public projection containing approved listing fields if archived records or internal fields must be private.
+- Restrict the Firebase API key to the Firebase APIs actually used. Firebase web configuration is public by design and does not authorize database access.
+- Review Authentication authorized domains, password policy, account protections, quotas and App Check configuration in the console.
+
+## Hosting and remaining checklist items
+
+- GitHub Pages serves static files. Real HTTP security headers such as HSTS, `X-Content-Type-Options`, `Permissions-Policy`, and CSP `frame-ancestors` require hosting/edge configuration. HTML meta tags do not substitute for those headers. The implemented CSP and referrer meta policies are supported browser controls.
+- CORS was not weakened or treated as authentication. Apps Script authorization must be enforced in `doPost` for every caller.
+- Authentication passwords are handled by Firebase Authentication. The repository does not implement password storage or password hashing.
+- No environment files, service-account files or database dumps were found among the tracked files. Git history was not rewritten. Existing copies of the former secret must be revoked by removing its authority in Apps Script.
+- The legacy `login.html` page now redirects to the working administration sign-in in `sas-dashboard-x7k2.html`. Its obsolete phone-login UI depended on missing functions.
+- Experimental editor pages are publicly addressable even though the dashboard link is hidden. No sensitive backend access was found in their code. UI visibility and noindex metadata do not provide access control.
+
+## Verification completed
+
+- Scanned 588 reachable Git blobs across 431 commits using patterns for private keys, GitHub tokens, AWS access keys, Google OAuth client secrets and literal passwords/shared secrets. The historical dashboard shared secret matched. No matches were found for the other named credential patterns. This pattern scan cannot establish that arbitrary secrets never appeared.
+- Parsed inline JavaScript and the Apps Script guard with Node.
+- Called the real Rent, Buildings and Lands render functions with HTML/attribute-breakout payloads and executable URLs. Checked escaped output and blocked executable links. Checked alternative rent pricing still renders.
+- Exercised the server guard with mocked services to confirm rejection of missing identity, forbidden Maps hosts, off-host redirects and forged image types. Confirmed stored active recipients are used and name/phone fields are omitted.
+- Checked the Firestore REST query endpoint, the dashboard request renderer against malicious customer fields, the CSP hashes on all nine HTML pages, and ran `git diff --check`.
+
+Live Firebase permission tests, Apps Script deployment, browser CSP compatibility testing, CDN asset delivery and hosting headers remain unverified. Outbound CDN downloads were unavailable in the command environment.
+
+## References
+
+- [Firebase API keys](https://firebase.google.com/docs/projects/api-keys)
+- [Firebase ID token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens)
+- [Firebase JavaScript release notes](https://firebase.google.com/support/release-notes/js)
+- [GitHub Pages hosting](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+
+## Automatic rental addresses — 28 November 2026
+
+The rental listing form fills editable `city` and `neighborhood` fields when the Maps URL changes. The public rental card and copy text display the saved address. The neighborhood filter uses a city/neighborhood pair so identically named neighborhoods in different cities remain separate. Existing listings without these fields continue to display normally. Edit an existing listing and use the address-fill button to populate it.
+
+The Apps Script guard now accepts `includeAddress: true` on `resolveLocation` and calls Geoapify server-side. Set `GEOAPIFY_API_KEY` in the existing Apps Script project's **Project Settings → Script Properties**, then deploy a new version of the existing deployment using the updated guard functions. Keep the existing `extractCoords`, upload and bank-email helpers. A Geoapify key is separate from the public Firebase key. Keep it in Script Properties. Provider attribution is shown in the form and rental page, and lookups are cached for six hours.
+
+Geoapify was selected to support saved addresses with the existing OpenStreetMap display. Its address-storage documentation is at https://www.geoapify.com/geocoding-api/ and the reverse-geocoding response documentation is at https://apidocs.geoapify.com/docs/geocoding/reverse-geocoding/.
+
+If the provider is unconfigured, unavailable, or lacks neighborhood coverage, the form retains resolved coordinates and supports manual address entry. Browser-side lookup results are ignored after a URL change, form reset or listing switch. Manual edits made while a lookup is running are preserved. City and neighborhood values are escaped during display.
+
+The integration requires the Script Properties key and Apps Script deployment before automatic lookup can operate live. Check any deployed Firestore field allowlists permit `city`, `neighborhood` and `addressSource` on rental listings. No bulk lookup or live deployment was performed from this checkout.
+
+## Independent worker-room numbering
+
+Worker rooms now use their own visible number sequence. New room documents use `listings/workers_<number>` and store the visible number in `id`. Apartments retain numeric document IDs. Existing records retain their identifiers and numbers. Number suggestions use each section's own maximum. Broker allocations use a separate `workersValue` field in the existing `counters/listings` document, preserving its apartment `value` field with merge writes. Room creation checks deterministic target IDs in a transaction to prevent overwrites.
+
+Public cards and map pins use internal document IDs to distinguish apartment 1 from room 1. Displayed numbers and WhatsApp messages use the visible number. Uploads now send the document ID and use the `workers` category, whose Drive folder prefix is `غرفة عمال`. Install the updated `security/AppsScriptComplete.gs` before uploading worker-room media. The server checks both document ownership and that the requested folder number and section match the stored listing. Older uploads and their saved photo links remain unchanged. Verify deployed rules accept `workers_` document IDs and the `workersValue` counter field if those rules enforce field or identifier allowlists.
+
+Focused local checks exercised the actual save function for apartment/room number coexistence, editing, room batch copies, independent counter updates, and upload mismatch rejection. Live Firebase writes and Apps Script deployment remain pending.

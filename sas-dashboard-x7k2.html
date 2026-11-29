@@ -2,8 +2,12 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-nwSoQkkV8Hi1mkue8LHonqyzSW6p5niqUvKFetb5mLo=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
 <link rel="icon" href="Logo.png" type="image/png">
 <title>لوحة التحكم | تطوير ساس العقارية</title>
 
@@ -382,9 +386,9 @@ button{ cursor:pointer; border:none; }
       <span>لوحة تحكم العروض</span>
     </div>
     <div class="actions">
-      <a class="btn-header" id="viewPageLink" href="Rent.html" target="_blank"><i class="fa-solid fa-eye"></i> عرض الصفحة</a>
-      <a class="btn-header" id="requestOfferLink" href="RequestOffer.html" target="_blank" style="display:none;"><i class="fa-solid fa-magnifying-glass-dollar"></i> نموذج طلب عقار/أرض</a>
-      <a class="btn-header" id="floorplan3dLink" href="experimental/floorplan3d/editor/" target="_blank" style="display:none;"><i class="fa-solid fa-cube"></i> محرر الشقة ثلاثية الأبعاد</a>
+      <a class="btn-header" id="viewPageLink" href="Rent.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> عرض الصفحة</a>
+      <a class="btn-header" id="requestOfferLink" href="RequestOffer.html" target="_blank" rel="noopener noreferrer" style="display:none;"><i class="fa-solid fa-magnifying-glass-dollar"></i> نموذج طلب عقار/أرض</a>
+      <a class="btn-header" id="floorplan3dLink" href="experimental/floorplan3d/editor/" target="_blank" rel="noopener noreferrer" style="display:none;"><i class="fa-solid fa-cube"></i> محرر الشقة ثلاثية الأبعاد</a>
       <button class="btn-header" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
     </div>
   </header>
@@ -664,18 +668,25 @@ if (!window.db || !window.auth) {
 /* نفس رابط Apps Script يخدم الطلبين، يُميَّز الطلب بحقل action */
 
 const PHOTO_UPLOAD_URL = "https://script.google.com/macros/s/AKfycbzERmTzPjzIKAtMtLXy8G36IR1Bvrj5vItpq_TYjsaZ989py3wZoNhCq2bGtBuTCIT-/exec";
-/* يجب أن يطابق هذا القيمة المضافة في دالة doPost بملف Apps Script — راجع التعليمات المرفقة */
-const APPS_SCRIPT_SHARED_SECRET = "TTmjCFaEYWnypyX69EeEoFUksH4zu9rt";
 
-async function resolveLocationToLatLng(url){
+
+async function resolveLocationToLatLng(url, includeAddress = false){
   try{
     const res = await fetch(PHOTO_UPLOAD_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ secret: APPS_SCRIPT_SHARED_SECRET, action: "resolveLocation", url })
+      body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(), action: "resolveLocation", url, includeAddress })
     });
     const result = await res.json();
-    if (result.success) return { lat: result.lat, lng: result.lng };
+    if (result.success && Number.isFinite(result.lat) && Number.isFinite(result.lng)){
+      return {
+        lat: result.lat, lng: result.lng,
+        city: typeof result.city === "string" ? result.city : "",
+        neighborhood: typeof result.neighborhood === "string" ? result.neighborhood : "",
+        addressSource: result.addressSource || "",
+        addressWarning: result.addressWarning || ""
+      };
+    }
     console.warn("تعذر تحديد إحداثيات الموقع:", result.error);
     return null;
   }catch(e){
@@ -731,7 +742,7 @@ async function uploadPhotosForListing(listingNumber, fileList, statusEl, urlInpu
     const res = await fetch(PHOTO_UPLOAD_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ secret: APPS_SCRIPT_SHARED_SECRET, category: currentCategory, listingNumber: String(listingNumber), files })
+      body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(), category: listingNumberScope() === "workers" ? "workers" : currentCategory, listingNumber: String(listingNumber), listingDocId: editingDocId || listingDocumentId(listingNumber), rentalSection: listingNumberScope() === "workers" ? "غرف العمال" : "شقق للإيجار", files })
     });
     const result = await res.json();
 
@@ -886,7 +897,9 @@ const CATEGORIES = {
       {key:"ownerNumber", label:"المالك", type:"owner-select", brokerHidden:true},
       {key:"brokerNumber", label:"الوسيط", type:"broker-select", brokerHidden:true},
       {key:"plateNumber", label:"رقم اللوحة", type:"text"},
-      {key:"type", label:"نوع العقار", type:"select", value:"شقة", options:["بدروم","شقة","استوديو","دور","ملحق","رووف","دوبلكس","تاون هاوس","توين فيلا","فيلا مستقلة","قصر","شاليه","منزل شعبي","عمارة سكنية","مجمع سكني"]},
+      {key:"rentalSection", label:"قسم الإيجار", type:"select", required:true, value:"شقق للإيجار", options:["شقق للإيجار","غرف العمال"]},
+      {key:"tenantType", label:"الفئة المسموح لها", type:"select", required:true, value:"عوائل فقط", options:["عوائل فقط","عزاب فقط","عوائل وعزاب"]},
+      {key:"type", label:"نوع العقار", type:"select", value:"شقة", options:["غرفة عمال","بدروم","شقة","استوديو","دور","ملحق","رووف","دوبلكس","تاون هاوس","توين فيلا","فيلا مستقلة","قصر","شاليه","منزل شعبي","عمارة سكنية","مجمع سكني"]},
       {key:"prices", label:"الأسعار (أدخل السعر لكل نوع تريد عرضه فقط)", type:"multi-price", wide:true},
       {key:"floor", label:"الدور", type:"text"},
       {key:"rooms", label:"عدد الغرف", type:"text"},
@@ -901,6 +914,8 @@ const CATEGORIES = {
       {key:"ageType", label:"عمر العقار", type:"age"},
       {key:"availableFrom", label:"تاريخ التوفر (اختياري - لن يظهر للزبون إذا تُرك فارغًا)", type:"date"},
       {key:"location", label:"رابط الموقع (خرائط جوجل)", type:"url", wide:true},
+      {key:"city", label:"المدينة", type:"text"},
+      {key:"neighborhood", label:"الحي", type:"text"},
       {key:"photos", label:"رابط الصور (Google Drive)", type:"url", wide:true},
       {key:"notes", label:"ملاحظات", type:"textarea", wide:true}
     ],
@@ -909,6 +924,8 @@ const CATEGORIES = {
       {key:"status", label:"الحالة", statusBadge:true},
       {key:"plateNumber", label:"رقم اللوحة"},
       {key:"type", label:"النوع"},
+      {key:"rentalSection", label:"قسم الإيجار", defaultValue:"شقق للإيجار"},
+      {key:"tenantType", label:"الفئة", defaultValue:"عوائل فقط"},
       {key:"prices", label:"الأسعار", pricesDisplay:true},
       {key:"floor", label:"الدور"},
       {key:"rooms", label:"الغرف"},
@@ -933,6 +950,8 @@ const CATEGORIES = {
         `رقم: ${id}`,
         d.plateNumber && `رقم اللوحة: ${d.plateNumber}`,
         d.type && `نوع العقار: ${d.type}`,
+        `قسم الإيجار: ${d.rentalSection || "شقق للإيجار"}`,
+        `الفئة المسموح لها: ${d.tenantType || "عوائل فقط"}`,
         d.floor && `الدور: ${d.floor}`,
         d.rooms && `الغرف: ${d.rooms}`,
         d.baths && `دورات المياه: ${d.baths}`,
@@ -1063,6 +1082,8 @@ const CATEGORIES = {
 };
 
 let currentCategory = "rent";
+let currentRentalSection = "apartments";
+let categorySwitchVersion = 0;
 let editingDocId = null;
 let editingOriginalLocation = "";
 let unsubscribeListener = null;
@@ -1119,7 +1140,36 @@ const BANKS_LIST = [
   "أخرى"
 ];
 
-function cat(){ return CATEGORIES[currentCategory]; }
+function cat(){
+  const category = CATEGORIES[currentCategory];
+  if (currentCategory !== "rent") return category;
+  const workers = currentRentalSection === "workers";
+  return {
+    ...category,
+    label: workers ? "غرف العمال" : category.label,
+    sourcePage: workers ? "Rent.html?section=workers" : category.sourcePage,
+    fields: category.fields
+      .filter(field => userRole !== "admin" || field.key !== "rentalSection")
+      .map(field => workers && field.key === "type" ? { ...field, value: "غرفة عمال" } : field)
+  };
+}
+
+function listingNumberScope(){
+  if (currentCategory !== "rent") return currentCategory;
+  const section = userRole === "broker"
+    ? document.getElementById("f_rentalSection")?.value === "غرف العمال"
+    : currentRentalSection === "workers";
+  return section ? "workers" : "rent";
+}
+
+function listingDocumentId(number, scope = listingNumberScope()){
+  return scope === "workers" ? "workers_" + number : String(number);
+}
+
+function matchesRentalSection(data){
+  if (currentCategory !== "rent" || userRole === "broker") return true;
+  return (data.rentalSection === "غرف العمال") === (currentRentalSection === "workers");
+}
 
 /* ============ تسجيل الدخول ============ */
 
@@ -1149,6 +1199,7 @@ if (window.auth){
     if (user){
       document.getElementById("loginScreen").style.display = "none";
       await detectUserRole(user);
+      if (auth.currentUser?.uid !== user.uid) return;
 
       if (userRole === "unknown"){
         alert("هذا الحساب غير مرتبط بصلاحية مسؤول أو وسيط. تواصل مع مدير الموقع.");
@@ -1164,6 +1215,26 @@ if (window.auth){
     } else {
       document.getElementById("loginScreen").style.display = "flex";
       document.getElementById("dashboardScreen").style.display = "none";
+      [unsubscribeListener, unsubscribeOwners, unsubscribeBrokers, unsubscribeRequests, unsubscribeBankReps]
+        .forEach(unsubscribe => { if (unsubscribe) unsubscribe(); });
+      unsubscribeListener = unsubscribeOwners = unsubscribeBrokers = unsubscribeRequests = unsubscribeBankReps = null;
+      document.getElementById("loginPassword").value = "";
+      ["listingsTableBody", "ownersList", "brokersList", "requestsList", "bankRepsList"]
+        .forEach(id => document.getElementById(id)?.replaceChildren());
+      allBankReps = [];
+      allOwners = [];
+      allBrokers = [];
+      lastDocs = [];
+      ownerPropertiesIndex = {};
+      brokerPropertiesIndex = {};
+      document.querySelectorAll("form").forEach(form => form.reset());
+      document.querySelectorAll(".req-edit-overlay, .listing-preview-overlay").forEach(overlay => overlay.remove());
+      lastOwnerDocs = [];
+      lastBrokerDocs = [];
+      lastRequestDocs = [];
+      lastBankRepDocs = [];
+      customersIndex = {};
+      myBrokerPhone = null;
       userRole = null;
       myBrokerNumber = null;
       myBrokerName = null;
@@ -1269,18 +1340,25 @@ async function switchMode(mode){
 function renderTabs(){
   const wrap = document.getElementById("categoryTabs");
   wrap.innerHTML = "";
-  Object.keys(CATEGORIES).forEach(key => {
+  const tabs = Object.entries(CATEGORIES).flatMap(([key, category]) => {
+    const tab = { key, label: category.label };
+    return key === "rent" ? [tab, { key: "workers", label: "غرف العمال" }] : [tab];
+  });
+  tabs.forEach(tab => {
+    const selected = currentCategory === "rent" && currentRentalSection === "workers" ? "workers" : currentCategory;
     const btn = document.createElement("button");
-    btn.className = "tab-btn" + (key === currentCategory ? " active" : "");
-    btn.textContent = CATEGORIES[key].label;
-    btn.addEventListener("click", () => switchCategory(key));
+    btn.className = "tab-btn" + (tab.key === selected ? " active" : "");
+    btn.textContent = tab.label;
+    btn.addEventListener("click", () => switchCategory(tab.key));
     wrap.appendChild(btn);
   });
 }
 
 async function switchCategory(key){
   if (userRole === "broker") key = "rent";
-  currentCategory = key;
+  const version = ++categorySwitchVersion;
+  currentRentalSection = key === "workers" ? "workers" : "apartments";
+  currentCategory = key === "workers" ? "rent" : key;
   currentStatusFilter = "all";
   listingsSearchQuery = "";
   listingsSearchMode = "";
@@ -1295,11 +1373,14 @@ async function switchCategory(key){
   if (userRole === "admin"){
     await Promise.all([loadAllOwners(), loadAllBrokers()]);
   }
+  if (version !== categorySwitchVersion) return;
   renderFormFields();
   renderTableHead();
   renderStatusFilter();
   renderListingsSortOptions();
   resetForm();
+  lastDocs = [];
+  renderListingsTable(lastDocs);
   listenToListings();
 }
 
@@ -1425,14 +1506,14 @@ document.getElementById("listingsSortSelect")?.addEventListener("change", functi
 function updateIdBaseline(category, source, maxVal){
   if (!idBaselines[category]) idBaselines[category] = { firestore: 0, static: 0 };
   idBaselines[category][source] = maxVal;
-  if (category === currentCategory) suggestNextId();
+  if (category === listingNumberScope()) suggestNextId();
 }
 
 function suggestNextId(){
   if (editingDocId) return;
   const idField = document.getElementById("f_id");
   if (!idField) return;
-  const b = idBaselines[currentCategory] || { firestore: 0, static: 0 };
+  const b = idBaselines[listingNumberScope()] || { firestore: 0, static: 0 };
   const nextId = Math.max(b.firestore, b.static) + 1;
   if (idField.value === "" || idField.value === String(lastAutoId)){
     idField.value = nextId;
@@ -1678,8 +1759,114 @@ function renderFormFields(){
     wrap.appendChild(div);
   });
 
+  wireLocationAddress();
   wireElevatorVisibility();
   wireComputedFields();
+}
+
+let locationAddressState = null;
+
+function resetLocationAddress(){
+  if (!locationAddressState) return;
+  clearTimeout(locationAddressState.timer);
+  locationAddressState.version++;
+  locationAddressState.url = "";
+  locationAddressState.result = null;
+  locationAddressState.pending = null;
+  locationAddressState.manual = { city: false, neighborhood: false };
+  locationAddressState.status.textContent = "";
+}
+
+function wireLocationAddress(){
+  resetLocationAddress();
+  locationAddressState = null;
+  const location = document.getElementById("f_location");
+  const city = document.getElementById("f_city");
+  const neighborhood = document.getElementById("f_neighborhood");
+  if (!location || !city || !neighborhood) return;
+  city.maxLength = neighborhood.maxLength = 200;
+  city.placeholder = neighborhood.placeholder = "يتعبأ تلقائيًا أو اكتب يدويًا";
+
+  const refresh = document.createElement("button");
+  refresh.type = "button";
+  refresh.textContent = "تعبئة المدينة والحي من الرابط";
+  const status = document.createElement("div");
+  status.className = "status-msg";
+  status.setAttribute("role", "status");
+  location.parentElement.append(refresh, status);
+  const state = {
+    location, city, neighborhood, status, version: 0,
+    manual: { city: false, neighborhood: false },
+    url: "", result: null, pending: null, timer: null
+  };
+  locationAddressState = state;
+  [city, neighborhood].forEach(input => {
+    input.addEventListener("input", () => {
+      state.manual[input === city ? "city" : "neighborhood"] = true;
+    });
+  });
+  location.addEventListener("input", () => {
+    clearTimeout(state.timer);
+    state.version++;
+    state.url = "";
+    state.result = null;
+    state.pending = null;
+    status.textContent = "";
+    state.timer = setTimeout(() => fillLocationAddress(), 700);
+  });
+  location.addEventListener("change", () => fillLocationAddress());
+  refresh.addEventListener("click", () => {
+    state.manual = { city: false, neighborhood: false };
+    state.url = "";
+    state.result = null;
+    fillLocationAddress();
+  });
+}
+
+async function fillLocationAddress(onlyEmpty = false){
+  const state = locationAddressState;
+  if (!state) return null;
+  clearTimeout(state.timer);
+  const url = state.location.value.trim();
+  if (!url || !state.location.validity.valid) return null;
+  if (state.url === url){
+    if (state.pending) return state.pending;
+    if (state.result) return state.result;
+  }
+  const version = ++state.version;
+  state.url = url;
+  state.status.textContent = "جارٍ تحديد المدينة والحي...";
+  const valuesAtStart = { city: state.city.value, neighborhood: state.neighborhood.value };
+  state.pending = (async () => {
+    const result = await resolveLocationToLatLng(url, true);
+    if (locationAddressState !== state || state.version !== version || state.location.value.trim() !== url) return null;
+    state.pending = null;
+    state.result = result;
+    if (!result){
+      state.status.textContent = "تعذر تحديد الموقع. تحقق من الرابط ويمكنك كتابة المدينة والحي يدويًا.";
+      return null;
+    }
+    ["city", "neighborhood"].forEach(key => {
+      if (!state.manual[key] && !(onlyEmpty && valuesAtStart[key]) && state[key].value === valuesAtStart[key]){
+        state[key].value = result[key] || "";
+      }
+    });
+    state.status.textContent = result.city && result.neighborhood
+      ? "تم جلب المدينة والحي، ويمكنك تعديلهما."
+      : result.addressWarning === "address_service_unconfigured"
+        ? "خدمة تعبئة العنوان تحتاج التفعيل. يمكنك كتابة المدينة والحي يدويًا."
+        : "تعذر جلب العنوان كاملًا. أكمل المدينة أو الحي يدويًا.";
+    if (result.addressSource === "geoapify"){
+      const credit = document.createElement("a");
+      credit.href = "https://www.geoapify.com/";
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      credit.textContent = " © Geoapify / OpenStreetMap";
+      state.status.appendChild(credit);
+    }
+    return result;
+  })();
+  return state.pending;
 }
 
 function wireElevatorVisibility(){
@@ -1755,9 +1942,12 @@ function addRentPaymentRow(rentType, option = {}){
 }
 
 function resetForm(){
+  resetLocationAddress();
   editingDocId = null;
   editingOriginalLocation = "";
   document.getElementById("listingForm").reset();
+  const sectionField = document.getElementById("f_rentalSection");
+  if (sectionField) sectionField.disabled = false;
   document.querySelectorAll("#listingForm .extra-rent-payment").forEach(row => row.remove());
   document.getElementById("formTitle").textContent = "إضافة عرض جديد";
   document.getElementById("saveBtnText").textContent = "حفظ العرض";
@@ -1783,18 +1973,18 @@ function resetForm(){
   updatePhotoUploadAvailability();
 }
 
-async function getNextListingId(){
+async function getNextListingId(scope = listingNumberScope()){
   const counterRef = db.collection("counters").doc(cat().collection);
+  const counterField = scope === "workers" ? "workersValue" : "value";
   const fallbackSeed = Math.max(
-    (idBaselines[currentCategory]?.firestore) || 0,
-    (idBaselines[currentCategory]?.static) || 0
+    (idBaselines[scope]?.firestore) || 0,
+    (idBaselines[scope]?.static) || 0
   );
-
-  return db.runTransaction(async (tx) => {
-    const counterSnap = await tx.get(counterRef);
-    const current = counterSnap.exists ? (counterSnap.data().value || 0) : fallbackSeed;
+  return db.runTransaction(async tx => {
+    const snap = await tx.get(counterRef);
+    const current = Math.max(snap.exists ? Number(snap.data()[counterField]) || 0 : 0, fallbackSeed);
     const next = current + 1;
-    tx.set(counterRef, { value: next });
+    tx.set(counterRef, { [counterField]: next }, { merge: true });
     return String(next);
   });
 }
@@ -1813,8 +2003,9 @@ async function saveListing(event){
   statusEl.className = "status-msg";
   statusEl.textContent = "";
 
-  let id = editingDocId;
-  const isNew = !id;
+  const scope = listingNumberScope();
+  let id = editingDocId ? document.getElementById("f_id").value.trim() : null;
+  const isNew = !editingDocId;
   const copyCountEl = document.getElementById("f_copyCount");
   const copyCount = (isNew && userRole !== "broker" && copyCountEl)
     ? Math.max(1, parseInt(copyCountEl.value, 10) || 1)
@@ -1824,13 +2015,17 @@ async function saveListing(event){
     if (isNew){
       // creating a new listing (أو عدة نسخ متتالية)
       if (userRole === "broker"){
-        id = await getNextListingId();
+        id = await getNextListingId(scope);
       } else {
         id = document.getElementById("f_id").value.trim();
         if (!id){
           statusEl.textContent = "رقم العرض مطلوب";
           statusEl.className = "status-msg err";
           return false;
+        }
+        if (scope === "workers"){
+          if (!/^[1-9][0-9]{0,11}$/.test(id) || copyCount > 100) throw new Error("اختر رقم غرفة صحيحًا وعدد نسخ لا يتجاوز 100.");
+          id = String(Number(id));
         }
         const baseId = parseInt(id, 10);
         if (copyCount > 1 && isNaN(baseId)){
@@ -1841,8 +2036,15 @@ async function saveListing(event){
         const idsToCheck = copyCount > 1
           ? Array.from({length: copyCount}, (_, i) => String(baseId + i))
           : [String(id)];
-        const existingChecks = await Promise.all(idsToCheck.map(x => db.collection(cat().collection).doc(x).get()));
+        const existingChecks = await Promise.all(idsToCheck.map(x => db.collection(cat().collection).doc(listingDocumentId(x, scope)).get()));
         const taken = idsToCheck.filter((_, i) => existingChecks[i].exists);
+        if (scope === "workers"){
+          const rooms = await db.collection(cat().collection).where("rentalSection", "==", "غرف العمال").get();
+          rooms.docs.forEach(doc => {
+            const number = String(doc.data().id || doc.id);
+            if (idsToCheck.includes(number) && !taken.includes(number)) taken.push(number);
+          });
+        }
         if (taken.length){
           statusEl.textContent = "الأرقام التالية مستخدمة بالفعل: " + taken.join("، ") + " - اختر رقمًا آخر أو عدد نسخ أقل";
           statusEl.className = "status-msg err";
@@ -1883,6 +2085,9 @@ async function saveListing(event){
       }
       data[f.key] = value;
     });
+    if (currentCategory === "rent" && userRole === "admin"){
+      data.rentalSection = currentRentalSection === "workers" ? "غرف العمال" : "شقق للإيجار";
+    }
     const ageYearsEl = document.getElementById("f_ageYears");
     if (ageYearsEl) data.ageYears = data.ageType === "سنوات" ? ageYearsEl.value.trim() : "";
 
@@ -1894,18 +2099,61 @@ async function saveListing(event){
       data.brokerPhone = data.brokerNumber ? (matchedBroker?.phone || "") : "";
     }
 
-    if (data.location && data.location !== editingOriginalLocation){
+    const addressState = locationAddressState;
+    const locationChanged = data.location !== editingOriginalLocation;
+    const needsAddress = addressState && (locationChanged || !data.city || !data.neighborhood || addressState.pending || addressState.result);
+    if (data.location && (locationChanged || needsAddress)){
       statusEl.textContent = "جارٍ تحديد الموقع على الخريطة...";
-      const coords = await resolveLocationToLatLng(data.location);
-      if (coords){ data.lat = coords.lat; data.lng = coords.lng; }
+      const coords = addressState
+        ? await fillLocationAddress(!locationChanged)
+        : await resolveLocationToLatLng(data.location);
+      if (addressState && (locationAddressState !== addressState || addressState.location.value.trim() !== data.location)){
+        throw new Error("تم تغيير رابط الموقع أثناء الحفظ. احفظ العرض مرة أخرى.");
+      }
+      if (coords){
+        data.lat = coords.lat;
+        data.lng = coords.lng;
+        if (coords.addressSource) data.addressSource = coords.addressSource;
+      } else if (locationChanged){
+        data.lat = firebase.firestore.FieldValue.delete();
+        data.lng = firebase.firestore.FieldValue.delete();
+      }
+      if (addressState){
+        data.city = addressState.city.value.trim();
+        data.neighborhood = addressState.neighborhood.value.trim();
+      }
     } else if (!data.location && editingOriginalLocation){
       data.lat = firebase.firestore.FieldValue.delete();
       data.lng = firebase.firestore.FieldValue.delete();
     }
 
     const writeOptions = { merge: true };
-
-    if (isNew && copyCount > 1){
+    if (scope === "workers" && isNew){
+      // Deterministic document IDs keep equal apartment/room numbers separate.
+      const count = copyCount > 1 ? copyCount : 1;
+      const refs = Array.from({ length: count }, (_, index) =>
+        db.collection(cat().collection).doc(listingDocumentId(String(Number(id) + index), scope)));
+      await db.runTransaction(async tx => {
+        const existing = await Promise.all(refs.map(ref => tx.get(ref)));
+        if (existing.some(snap => snap.exists)) throw new Error("رقم غرفة مستخدم بالفعل، اختر رقمًا آخر.");
+        refs.forEach((ref, index) => {
+          const roomData = { ...data, id: String(Number(id) + index) };
+          if (index && typeof data.lat === "number" && typeof data.lng === "number"){
+            const offset = offsetLatLng(data.lat, data.lng, index, count);
+            roomData.lat = offset.lat;
+            roomData.lng = offset.lng;
+          }
+          tx.set(ref, roomData);
+        });
+      });
+      statusEl.textContent = "تم حفظ غرف العمال بنجاح ✔";
+      statusEl.className = "status-msg ok";
+      if (count > 1) resetForm();
+      else {
+        const saved = await refs[0].get();
+        editListing(refs[0].id, saved.data());
+      }
+    } else if (isNew && copyCount > 1){
       const baseId = parseInt(id, 10);
       const batch = db.batch();
       for (let i = 0; i < copyCount; i++){
@@ -1925,13 +2173,13 @@ async function saveListing(event){
       resetForm();
     } else {
       data.id = String(id);
-      await db.collection(cat().collection).doc(String(id)).set(data, writeOptions);
+      await db.collection(cat().collection).doc(editingDocId || String(id)).set(data, writeOptions);
 
       statusEl.textContent = "تم الحفظ بنجاح ✔ - رقم العرض: " + id;
       statusEl.className = "status-msg ok";
 
-      const savedSnap = await db.collection(cat().collection).doc(String(id)).get();
-      editListing(String(id), savedSnap.data());
+      const savedSnap = await db.collection(cat().collection).doc(editingDocId || String(id)).get();
+      editListing(savedSnap.id, savedSnap.data());
     }
   }catch(e){
     statusEl.textContent = "حدث خطأ أثناء الحفظ: " + e.message;
@@ -1943,6 +2191,7 @@ async function saveListing(event){
 }
 
 function editListing(docId, data){
+  resetLocationAddress();
   editingDocId = docId;
   editingOriginalLocation = data.location || "";
   cat().fields.forEach(f => {
@@ -1972,7 +2221,7 @@ function editListing(docId, data){
     if (f.key === "id"){ el.value = data.id || docId; return; }
     if (f.type === "owner-select"){ el.value = data.ownerNumber ? getOwnerLabelByNumber(data.ownerNumber) : ""; return; }
     if (f.type === "broker-select"){ el.value = data.brokerNumber ? getBrokerLabelByNumber(data.brokerNumber) : ""; return; }
-    el.value = data[f.key] || "";
+    el.value = data[f.key] || f.value || "";
   });
   const ageYearsEl = document.getElementById("f_ageYears");
   if (ageYearsEl){
@@ -1984,9 +2233,11 @@ function editListing(docId, data){
   const copyCountField = document.getElementById("copyCountField");
   if (copyCountField) copyCountField.style.display = "none";
   recalcPricePerMeter();
-  document.getElementById("formTitle").textContent = "تعديل عرض رقم " + docId;
+  document.getElementById("formTitle").textContent = "تعديل عرض رقم " + (data.id || docId);
   document.getElementById("saveBtnText").textContent = "حفظ التعديلات";
   document.getElementById("cancelEditBtn").style.display = "inline-block";
+  const sectionField = document.getElementById("f_rentalSection");
+  if (sectionField) sectionField.disabled = true;
   updatePhotoUploadAvailability();
   window.scrollTo({top:0, behavior:"smooth"});
 }
@@ -1998,8 +2249,8 @@ function toggleBrokerContact(docId, currentlyOn){
   });
 }
 
-function archiveListing(docId){
-  if (!confirm("هل تريد أرشفة العرض رقم " + docId + "؟ سيختفي من الصفحة العامة ويمكنك استعادته لاحقًا من تبويب \"مؤرشف\".")) return;
+function archiveListing(docId, number = docId){
+  if (!confirm("هل تريد أرشفة العرض رقم " + number + "؟ سيختفي من الصفحة العامة ويمكنك استعادته لاحقًا من تبويب \"مؤرشف\".")) return;
   db.collection(cat().collection).doc(docId).update({status: "مؤرشف"}).catch(e => {
     alert("حدث خطأ أثناء الأرشفة: " + e.message);
     console.error(e);
@@ -2013,8 +2264,8 @@ function unarchiveListing(docId){
   });
 }
 
-function permanentlyDeleteListing(docId){
-  if (!confirm("سيتم حذف العرض رقم " + docId + " نهائيًا ولا يمكن التراجع عن ذلك. متابعة؟")) return;
+function permanentlyDeleteListing(docId, number = docId){
+  if (!confirm("سيتم حذف العرض رقم " + number + " نهائيًا ولا يمكن التراجع عن ذلك. متابعة؟")) return;
   db.collection(cat().collection).doc(docId).delete()
     .then(() => {
       if (editingDocId === docId) resetForm();
@@ -2145,7 +2396,7 @@ function renderListingsTable(docs){
         parts.push(...extraRentPriceLines(d).map(escapeHtml));
         content = parts.length ? parts.join("<br>") : `<span style="color:var(--muted);">-</span>`;
       } else {
-        const val = escapeHtml(d[col.key]);
+        const val = escapeHtml(d[col.key] ?? col.defaultValue ?? "");
         if (col.statusBadge){
           content = `<span class="${isArchived ? 'badge-archived' : 'badge-active'}">${val || "نشط"}</span>`;
         } else if (col.badge){
@@ -2183,9 +2434,9 @@ function renderListingsTable(docs){
 
     tr.innerHTML = cellsHTML + `<td><div class="row-actions">${actionsHTML}</div></td>`;
     tr.querySelector('[data-action="edit"]').addEventListener("click", () => editListing(doc.id, d));
-    tr.querySelector('[data-action="archive"]')?.addEventListener("click", () => archiveListing(doc.id));
+    tr.querySelector('[data-action="archive"]')?.addEventListener("click", () => archiveListing(doc.id, d.id || doc.id));
     tr.querySelector('[data-action="unarchive"]')?.addEventListener("click", () => unarchiveListing(doc.id));
-    tr.querySelector('[data-action="delete"]')?.addEventListener("click", () => permanentlyDeleteListing(doc.id));
+    tr.querySelector('[data-action="delete"]')?.addEventListener("click", () => permanentlyDeleteListing(doc.id, d.id || doc.id));
     tr.querySelector('[data-action="copy"]')?.addEventListener("click", (e) => copyListingText(doc.id, d, e.currentTarget));
     tr.querySelector('[data-action="toggleBrokerContact"]')?.addEventListener("click", () => toggleBrokerContact(doc.id, brokerContactOn));
     tr.querySelector('[data-action="preview"]')?.addEventListener("click", () => {
@@ -2200,13 +2451,21 @@ function listenToListings(){
   if (!window.db) return;
 
   const subscribedCategory = currentCategory;
+  const subscribedRentalSection = currentRentalSection;
 
-  // ID numbers must stay globally unique, so always check the FULL collection for the max,
-  // independent of any per-broker filtering used for the visible table below.
+  // Each rental section has its own displayed sequence.
   db.collection(cat().collection).get().then(fullSnap => {
-    const maxId = fullSnap.docs.reduce((max, d) => Math.max(max, parseInt(d.id, 10) || 0), 0);
-    updateIdBaseline(subscribedCategory, "firestore", maxId);
-  }).catch(e => console.warn("تعذر تحديد آخر رقم عرض", e));
+    if (subscribedCategory === "rent"){
+      ["rent", "workers"].forEach(scope => {
+        const max = fullSnap.docs.filter(doc => (doc.data().rentalSection === "غرف العمال") === (scope === "workers"))
+          .reduce((value, doc) => Math.max(value, Number(doc.data().id || doc.id) || 0), 0);
+        updateIdBaseline(scope, "firestore", max);
+      });
+    } else {
+      const max = fullSnap.docs.reduce((value, doc) => Math.max(value, Number(doc.data().id || doc.id) || 0), 0);
+      updateIdBaseline(subscribedCategory, "firestore", max);
+    }
+  }).catch(error => console.warn("تعذر تحديد آخر رقم عرض", error));
 
   let query = db.collection(cat().collection);
   if (userRole === "broker"){
@@ -2214,7 +2473,9 @@ function listenToListings(){
   }
 
   unsubscribeListener = query.onSnapshot(snap => {
-    const docs = snap.docs.sort((a,b) => (parseInt(a.id)||0) - (parseInt(b.id)||0));
+    if (currentCategory !== subscribedCategory || currentRentalSection !== subscribedRentalSection) return;
+    const docs = snap.docs.filter(doc => matchesRentalSection(doc.data()))
+      .sort((a,b) => (Number(a.data().id || a.id)||0) - (Number(b.data().id || b.id)||0));
     lastDocs = docs;
 
     renderListingsTable(docs);
@@ -2646,16 +2907,16 @@ function renderOwnersList(docs){
       return `<span class="property-chip chip-${escapeHtml(p.category)}">${escapeHtml(label)} - رقم ${escapeHtml(p.number)}</span>`;
     }).join("") || `<span style="color:var(--muted); font-size:.82rem;">لا توجد عقارات مرتبطة</span>`;
 
-    const heading = (d.name ? `#${doc.id} - ${escapeHtml(d.name)}` : (d.brokerName ? `#${doc.id} - عبر وسيط: ${escapeHtml(d.brokerName)}` : `#${doc.id} - مالك غير معروف`));
+    const heading = (d.name ? `#${escapeHtml(doc.id)} - ${escapeHtml(d.name)}` : (d.brokerName ? `#${escapeHtml(doc.id)} - عبر وسيط: ${escapeHtml(d.brokerName)}` : `#${escapeHtml(doc.id)} - مالك غير معروف`));
     const ownerPhoneDigits = (d.phone || "").replace(/[^\d]/g, "").replace(/^0/, "");
     const brokerPhoneDigits = (d.brokerPhone || "").replace(/[^\d]/g, "").replace(/^0/, "");
 
     card.innerHTML = `
       <div class="owner-info">
         <h3>${heading}${!d.name && d.brokerName ? ` <span class="broker-tag">وسيط</span>` : ``}</h3>
-        ${d.phone ? `<div class="owner-phone"><a href="https://wa.me/966${ownerPhoneDigits}" target="_blank"><i class="fa-brands fa-whatsapp"></i> المالك: ${escapeHtml(d.phone)}</a></div>` : ``}
+        ${d.phone ? `<div class="owner-phone"><a href="https://wa.me/966${ownerPhoneDigits}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> المالك: ${escapeHtml(d.phone)}</a></div>` : ``}
         ${d.name && d.brokerName ? `<div class="owner-broker-line"><i class="fa-solid fa-handshake"></i> الوسيط: ${escapeHtml(d.brokerName)}${d.brokerPhone ? " - " + escapeHtml(d.brokerPhone) : ""}</div>` : ``}
-        ${!d.name && d.brokerPhone ? `<div class="owner-phone"><a href="https://wa.me/966${brokerPhoneDigits}" target="_blank"><i class="fa-brands fa-whatsapp"></i> الوسيط: ${escapeHtml(d.brokerPhone)}</a></div>` : ``}
+        ${!d.name && d.brokerPhone ? `<div class="owner-phone"><a href="https://wa.me/966${brokerPhoneDigits}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> الوسيط: ${escapeHtml(d.brokerPhone)}</a></div>` : ``}
         <div class="property-chips">${chips}</div>
         ${d.notes ? `<div class="owner-notes">📝 ${escapeHtml(d.notes)}</div>` : ``}
       </div>
@@ -2861,8 +3122,8 @@ function renderBrokersList(docs){
 
     card.innerHTML = `
       <div class="owner-info">
-        <h3>#${doc.id} - ${escapeHtml(d.name) || "وسيط غير معروف"} ${d.authUid ? `<span class="broker-tag" style="background:var(--green);">حساب مرتبط</span>` : `<span class="broker-tag" style="background:#b0533f;">بدون حساب</span>`}</h3>
-        ${d.phone ? `<div class="owner-phone"><a href="https://wa.me/966${brokerPhoneDigits}" target="_blank"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(d.phone)}</a></div>` : ``}
+        <h3>#${escapeHtml(doc.id)} - ${escapeHtml(d.name) || "وسيط غير معروف"} ${d.authUid ? `<span class="broker-tag" style="background:var(--green);">حساب مرتبط</span>` : `<span class="broker-tag" style="background:#b0533f;">بدون حساب</span>`}</h3>
+        ${d.phone ? `<div class="owner-phone"><a href="https://wa.me/966${brokerPhoneDigits}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(d.phone)}</a></div>` : ``}
         <div class="property-chips">${chips}</div>
         ${d.notes ? `<div class="owner-notes">📝 ${escapeHtml(d.notes)}</div>` : ``}
       </div>
@@ -3221,7 +3482,10 @@ function openListingPreview(sourcePage, id){
   header.appendChild(closeBtn);
 
   const iframe = document.createElement("iframe");
-  iframe.src = sourcePage + "?preview=" + encodeURIComponent(id) + "&embed=1";
+  const previewUrl = new URL(sourcePage, location.href);
+  previewUrl.searchParams.set("preview", id);
+  previewUrl.searchParams.set("embed", "1");
+  iframe.src = previewUrl.href;
 
   box.appendChild(header);
   box.appendChild(iframe);
@@ -3418,7 +3682,7 @@ function renderRequestsList(docs){
       <div class="owner-info">
         <h3>طلب #${safeRequestNumber} - ${safeName} <span class="broker-tag" style="background:${statusConfig.color};">${statusConfig.label}</span></h3>
         <div class="owner-broker-line" style="color:var(--olive-dark); font-weight:700;"><i class="fa-solid fa-clock"></i> تاريخ الطلب: ${dateStr || "غير معروف"}</div>
-        ${d.phone ? `<div class="owner-phone"><a href="https://wa.me/966${safePhoneDigits}" target="_blank"><i class="fa-brands fa-whatsapp"></i> ${safePhone}</a>${customer && customer.requestCount > 1 ? ` <span class="broker-tag" style="background:var(--blue);">عميل سابق - ${customer.requestCount} طلبات</span>` : ``}</div>` : ``}
+        ${d.phone ? `<div class="owner-phone"><a href="https://wa.me/966${safePhoneDigits}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> ${safePhone}</a>${customer && customer.requestCount > 1 ? ` <span class="broker-tag" style="background:var(--blue);">عميل سابق - ${escapeHtml(customer.requestCount)} طلبات</span>` : ``}</div>` : ``}
         ${safeCapacity ? `<div class="owner-broker-line"><i class="fa-solid fa-user-tag"></i> الصفة: ${safeCapacity}</div>` : ``}
         ${safeType ? `<div class="owner-broker-line"><i class="fa-solid fa-tag"></i> ${safeType}</div>` : ``}
         ${safeLocations ? `<div class="owner-broker-line"><i class="fa-solid fa-location-dot"></i> ${safeLocations}</div>` : ``}
@@ -3580,7 +3844,7 @@ function renderBankRepsList(docs){
         <h3>${escapeHtml(d.bankName)}${isArchived ? ` <span class="badge-archived">مؤرشف - لا يستقبل رسائل</span>` : ``}</h3>
         ${d.repName ? `<div class="owner-broker-line"><i class="fa-solid fa-user"></i> ${escapeHtml(d.repName)}</div>` : ``}
         <div class="owner-broker-line"><i class="fa-solid fa-envelope"></i> ${escapeHtml(d.repEmail)}</div>
-        ${d.repPhone ? `<div class="owner-phone"><a href="https://wa.me/966${repPhoneDigits}" target="_blank"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(d.repPhone)}</a></div>` : ``}
+        ${d.repPhone ? `<div class="owner-phone"><a href="https://wa.me/966${repPhoneDigits}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(d.repPhone)}</a></div>` : ``}
       </div>
       <div class="row-actions">
         <button class="btn-edit" data-action="edit"><i class="fa-solid fa-pen"></i></button>
@@ -3648,7 +3912,7 @@ async function sendRequestToBanks(docId, d){
     const res = await fetch(PHOTO_UPLOAD_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ secret: APPS_SCRIPT_SHARED_SECRET, action: "sendToBanks", recipients, data: emailData })
+      body: JSON.stringify({ idToken: await auth.currentUser.getIdToken(), action: "sendToBanks", requestId: String(docId), recipients, data: emailData })
     });
     const result = await res.json();
     if (result.success){

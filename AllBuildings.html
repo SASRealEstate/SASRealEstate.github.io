@@ -2,6 +2,9 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-04DB9XbZHtLtkJDDYhgg0pHy2Q0IRGFXsamvuB7art4=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' 'sha256-n8NFAqpZ6FyuJmhPUCdvU+ZOoGv9EJ1SLlt6wICRKmE=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="Logo.png" type="image/png">
@@ -27,7 +30,7 @@ try{
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -119,7 +122,7 @@ try{
 <h2 style="text-align:center;">خريطة المواقع</h2>
 <div id="BuildingsMap" style="height: 500px; width: 100%; max-width: 1400px; margin: 0 auto 30px; border-radius: 10px;"></div>
 <!-- Leaflet JS -->
-<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
   var BuildingsMap = L.map('BuildingsMap').setView([18.275406366370408, 42.59176906998552], 13);
@@ -128,7 +131,7 @@ try{
   }).addTo(BuildingsMap);
 
   L.marker([18.275406366370408, 42.59176906998552]).addTo(BuildingsMap)
-    .bindPopup('<a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87" target="_blank">📍 موقع المكتب </a>');
+    .bindPopup('<a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87" target="_blank" rel="noopener noreferrer">📍 موقع المكتب </a>');
 
 
 
@@ -242,9 +245,9 @@ function renderCardHTML(item){
   </div>
 
   <div class="card-actions">
-    <a class="btn-location" href="${safeUrl(location)}" target="_blank"><i class="fa-solid fa-location-dot"></i> الموقع</a>
-    <a class="btn-photos" href="${safeUrl(photos)}" target="_blank"><i class="fa-solid fa-images"></i> الصور</a>
-    <a class="btn-whatsapp" href="https://wa.me/966534108666?text=السلام عليكم , انا مهتم%20بالعقار%20رقم%20${encodeURIComponent(id)}" target="_blank"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
+    <a class="btn-location" href="${safeUrl(location)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> الموقع</a>
+    <a class="btn-photos" href="${safeUrl(photos)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-images"></i> الصور</a>
+    <a class="btn-whatsapp" href="https://wa.me/966534108666?text=السلام عليكم , انا مهتم%20بالعقار%20رقم%20${encodeURIComponent(id)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> واتساب</a>
     <button type="button" class="btn-copy" data-copy-text="${escapeHtml(copyText)}"><i class="fa-solid fa-copy"></i> نسخ</button>
   </div>
 </div>
@@ -307,7 +310,7 @@ function addAutoMapMarkers(listings){
     const lng = parseFloat(item.lng);
     if (!isFinite(lat) || !isFinite(lng)) return;
     const popup = item.location
-      ? `<a href="${safeUrl(item.location)}" target="_blank">${escapeHtml(item.id)}</a>`
+      ? `<a href="${safeUrl(item.location)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.id)}</a>`
       : `${escapeHtml(item.id)}`;
     const marker = L.marker([lat, lng]).addTo(BuildingsMap).bindPopup(popup);
     mapMarkersById[String(item.id)] = marker;

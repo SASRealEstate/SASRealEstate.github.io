@@ -781,3 +781,56 @@ html.embed-preview,
   margin:0 auto;
   padding:16px;
 }
+
+
+.card-address{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding:0 0 12px;
+  margin-bottom:12px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  font-weight:700;
+  overflow-wrap:anywhere;
+}
+
+
+.rental-sections{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:24px 14px 0;
+}
+.rental-sections a{
+  padding:10px 22px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--card-bg);
+  color:var(--ink);
+  font-size:.85rem;
+  font-weight:700;
+}
+.rental-sections a.active{
+  background:var(--olive);
+  border-color:var(--olive);
+  color:#fff;
+}
+.rental-sections a:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:3px;
+}
+.tenant-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:12px;
+  padding:5px 10px;
+  border:1px solid var(--line);
+  border-radius:999px;
+  color:var(--ink);
+  background:var(--cream);
+  font-size:.8rem;
+  font-weight:700;
+}

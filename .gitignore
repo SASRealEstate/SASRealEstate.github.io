@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.claude/
+node_modules/
+security/

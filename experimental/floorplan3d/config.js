@@ -8,4 +8,4 @@ export const FEATURE_ENABLED = true;
 
 // Toggles the on-screen dev overlay (controls hint, data source label).
 // Useful to turn off when embedding this page in a demo/screenshot.
-export const SHOW_DEV_OVERLAY = true;
+export const SHOW_DEV_OVERLAY = false;

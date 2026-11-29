@@ -2,6 +2,9 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-4kLpIzP6ONxlu7ezesa+mDLvbWPepwHsRwq8Idjbw8c=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-S0va7tusBe+/IGXCZHsgLqla8HgMqvrXDTfMV4NVaOY=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link rel="icon" href="Logo.png" type="image/png">
 <script>
@@ -30,7 +33,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js"></script>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
@@ -72,6 +75,11 @@
   </div>
 </header>
 
+<nav class="rental-sections" aria-label="أقسام الإيجار">
+  <a href="Rent.html" data-rental-section="apartments" class="active" aria-current="page" data-i18n="apartmentsTab">شقق للإيجار</a>
+  <a href="Rent.html?section=workers" data-rental-section="workers" data-i18n="workersTab">غرف العمال</a>
+</nav>
+
 <h2 class="page-title" data-i18n="pageTitle">قائمة الشقق للإيجار</h2>
 <p class="page-subtitle" data-i18n="pageSubtitle">تصفح كل الشقق المتاحة للإيجار وفلترها حسب احتياجك</p>
 
@@ -89,6 +97,21 @@
 
 <div class="filters-panel" id="filtersPanel">
   <div class="filters-wrapper">
+
+    <div class="filter-field">
+      <label for="filterTenantType" data-i18n="tenantFilter">الفئة</label>
+      <select id="filterTenantType">
+        <option value="" data-i18n="all">الكل</option>
+        <option value="عوائل فقط" data-i18n="tenantFamilies">عوائل فقط</option>
+        <option value="عزاب فقط" data-i18n="tenantSingles">عزاب فقط</option>
+        <option value="عوائل وعزاب" data-i18n="tenantBoth">عوائل وعزاب</option>
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="filterNeighborhood" data-i18n="neighborhoodFilter">الحي</label>
+      <select id="filterNeighborhood"><option value="" data-i18n="all">الكل</option></select>
+    </div>
 
     <div class="filter-field">
       <label for="filterRentType" data-i18n="filterRentType">نوع الإيجار</label>
@@ -186,13 +209,14 @@
 </div>
 
 <div class="cards" id="cards"></div>
+<p id="rentalEmptyState" class="page-subtitle" style="display:none;" role="status" data-i18n="noRentalOffers">لا توجد عروض متاحة في هذا القسم حاليًا.</p>
 
 
 
 <h2 style="text-align:center;" data-i18n="mapHeading">خريطة المواقع</h2>
 <div id="RentMap" style="height: 500px; width: 100%; max-width: 1400px; margin: 0 auto; border-radius: 10px;"></div>
 <!-- Leaflet JS -->
-<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
   var RentMap = L.map('RentMap').setView([18.275406366370408, 42.59176906998552], 13);
@@ -201,13 +225,13 @@
   }).addTo(RentMap);
 
   var officeMarker = L.marker([18.275406366370408, 42.59176906998552]).addTo(RentMap)
-    .bindPopup('<a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87" target="_blank">📍 موقع المكتب </a>');
+    .bindPopup('<a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87" target="_blank" rel="noopener noreferrer">📍 موقع المكتب </a>');
 </script>
 
 
 
 
-<script src="script.js" defer></script>
+
 
     <!-- Your other JS scripts here -->
 
@@ -235,6 +259,17 @@ function safeUrl(url){
 /* ============ Dark mode + Arabic/English ============ */
 
 const TRANSLATIONS = {
+  apartmentsTab:{ar:"شقق للإيجار", en:"Apartments for Rent"},
+  noRentalOffers:{ar:"لا توجد عروض متاحة في هذا القسم حاليًا.", en:"No offers are currently available in this section."},
+  workersTab:{ar:"غرف العمال", en:"Worker Rooms"},
+  workerInquiry:{ar:"السلام عليكم، أنا مهتم بغرفة العمال رقم ", en:"Hello, I am interested in worker room number "},
+  workersTitle:{ar:"غرف العمال للإيجار", en:"Worker Rooms for Rent"},
+  workersSubtitle:{ar:"تصفح غرف العمال المتاحة للإيجار وفلترها حسب احتياجك", en:"Browse available worker rooms and filter by your needs"},
+  tenantFilter:{ar:"الفئة", en:"Tenant Type"},
+  tenantFamilies:{ar:"عوائل فقط", en:"Families only"},
+  tenantSingles:{ar:"عزاب فقط", en:"Singles only"},
+  tenantBoth:{ar:"عوائل وعزاب", en:"Families and singles"},
+  tenantLabel:{ar:"مناسب لـ", en:"Suitable for"},
   pageTitleTag:{ar:"قائمة شقق الإيجار | تطوير ساس العقارية", en:"Apartments for Rent | Sas Real Estate Development"},
   callNow:{ar:"اتصل الآن", en:"Call Now"},
   whatsapp:{ar:"واتساب", en:"WhatsApp"},
@@ -250,6 +285,8 @@ const TRANSLATIONS = {
   pageTitle:{ar:"قائمة الشقق للإيجار", en:"Apartments for Rent"},
   pageSubtitle:{ar:"تصفح كل الشقق المتاحة للإيجار وفلترها حسب احتياجك", en:"Browse all available rental apartments and filter by your needs"},
   notice1:{ar:"📌 ملاحظة: الأسعار والمعلومات يتم تحديثها بشكل دوري - للتأكد من توفر العقار يرجى التواصل معنا على واتساب الرقم اعلى الصفحه.", en:"📌 Note: Prices and details are updated periodically - to confirm availability please contact us via WhatsApp using the number at the top of the page."},
+  neighborhoodFilter:{ar:"الحي", en:"Neighborhood"},
+  addressCredits:{ar:"بيانات العناوين", en:"Address data"},
   filterRentType:{ar:"نوع الإيجار", en:"Rent Type"},
   all:{ar:"الكل", en:"All"},
   rtYearly:{ar:"سنة كاملة", en:"Full Year"},
@@ -325,6 +362,7 @@ const TRANSLATIONS = {
 };
 
 const TYPE_LABELS_EN = {
+  "غرفة عمال":"Worker Room",
   "بدروم":"Basement",
   "شقة":"Apartment",
   "استوديو":"Studio",
@@ -486,7 +524,7 @@ async function getListings(){
   if (!window.db) return null;
   try{
     const snap = await window.db.collection("listings").get();
-    return snap.docs.map(doc => ({docId: doc.id, ...doc.data(), id: doc.data().id || doc.id})).filter(item => item.status !== "مؤرشف");
+    return snap.docs.map(doc => ({...doc.data(), docId: doc.id, id: doc.data().id || doc.id})).filter(item => item.status !== "مؤرشف");
   }catch(e){
     console.warn("تعذر تحميل العروض من قاعدة البيانات", e);
     return null;
@@ -553,11 +591,62 @@ function rentOptionText({ rentType, price, method }){
   return rt.hasPaymentMethod ? `${base} (${formatPaymentAmount(price, method, rentType)})` : base;
 }
 
+function listingKey(item){
+  return String(item.docId || (rentalSection(item) === "workers" ? "workers_" + item.id : item.id));
+}
+
+function rentalSection(item){
+  return item.rentalSection === "غرف العمال" ? "workers" : "apartments";
+}
+
+function rentalTenantType(item){
+  return ["عوائل فقط", "عزاب فقط", "عوائل وعزاب"].includes(item.tenantType) ? item.tenantType : "عوائل فقط";
+}
+
+function rentalTenantLabel(value){
+  return t({ "عوائل فقط": "tenantFamilies", "عزاب فقط": "tenantSingles", "عوائل وعزاب": "tenantBoth" }[value] || "tenantFamilies");
+}
+
+function neighborhoodKey(city, neighborhood){
+  const normalize = value => String(value || "").normalize("NFKC").trim().replace(/\s+/g, " ");
+  return JSON.stringify([normalize(city), normalize(neighborhood)]);
+}
+
+function refreshNeighborhoodFilter(listings){
+  const select = document.getElementById("filterNeighborhood");
+  const selected = select.value;
+  const choices = new Map();
+  listings.forEach(item => {
+    const neighborhood = String(item.neighborhood || "").trim();
+    const city = String(item.city || "").trim();
+    if (neighborhood){
+      choices.set(neighborhoodKey(city, neighborhood), [city, neighborhood].filter(Boolean).join(" — "));
+    }
+  });
+  const all = document.createElement("option");
+  all.value = "";
+  all.textContent = t("all");
+  select.replaceChildren(all);
+  Array.from(choices).sort((a, b) => a[1].localeCompare(b[1], getLang())).forEach(([key, label]) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = label;
+    select.appendChild(option);
+  });
+  select.value = choices.has(selected) ? selected : "";
+  const credit = document.getElementById("addressAttribution");
+  if (credit) credit.style.display = listings.some(item => item.addressSource === "geoapify") ? "" : "none";
+}
+
 function renderCardHTML(item){
     const {id, type, location, floor, rooms, baths, hall, kitchen, store,
            elevator, furnished, fittedKitchen, entrance, notes, photos, brokerPhone, brokerContact, availableFrom,
            ageType, ageYears} = item;
     const ageText = translateAge(ageType, ageYears);
+    const tenantType = rentalTenantType(item);
+    const city = String(item.city || "").trim();
+    const neighborhood = String(item.neighborhood || "").trim();
+    const addressText = [city, neighborhood].filter(Boolean).join(" — ");
 
     const prices = getEffectivePrices(item);
     const paymentMethods = getEffectivePaymentMethods(item);
@@ -590,6 +679,8 @@ function renderCardHTML(item){
     const copyText = [
       `${t('lblId')}: ${id}`,
       `${t('lblType')}: ${displayType}`,
+      addressText && `${t('lblLocation')}: ${addressText}`,
+      `${t('tenantLabel')}: ${rentalTenantLabel(tenantType)}`,
       hasFeatureValue(floor) && `${t('lblFloor')}: ${floor}`,
       hasFeatureValue(rooms) && `${t('lblRooms')}: ${rooms}`,
       hasFeatureValue(baths) && `${t('lblBaths')}: ${baths}`,
@@ -610,7 +701,11 @@ function renderCardHTML(item){
 
     return `
 <div class="card"
-  data-id="${escapeHtml(id)}"
+  data-id="${escapeHtml(listingKey(item))}"
+  data-tenant-type="${escapeHtml(tenantType)}"
+  data-city="${escapeHtml(city)}"
+  data-neighborhood="${escapeHtml(neighborhood)}"
+  data-neighborhood-key="${escapeHtml(neighborhoodKey(city, neighborhood))}"
   data-type="${escapeHtml(type)}"
   data-floor="${escapeHtml(floor)}"
   data-rooms="${escapeHtml(rooms)}"
@@ -627,6 +722,8 @@ function renderCardHTML(item){
   <div class="card-header">${escapeHtml(displayType)} – ${t('lblId')} ${escapeHtml(id)}</div>
 
   <div class="card-body">
+    <div class="tenant-badge"><i class="fa-solid fa-users" aria-hidden="true"></i> ${rentalTenantLabel(tenantType)}</div>
+    ${addressText ? `<div class="card-address"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${escapeHtml(addressText)}</div>` : ""}
 
 <div class="multi-price-list">
   ${priceRowsHTML}
@@ -671,9 +768,9 @@ ${hasFeatureValue(entrance) ? `<div data-feature="entrance"><i class="fa-solid f
     ${notes ? `<div class="notes">📝 ${escapeHtml(notes)}</div>` : ``}
   </div>
 <div class="card-actions">
-  <a class="btn-location" href="${safeUrl(location)}" target="_blank"><i class="fa-solid fa-location-dot"></i> ${t('lblLocation')}</a>
-  <a class="btn-photos" href="${safeUrl(photos)}" target="_blank"><i class="fa-solid fa-images"></i> ${t('lblPhotos')}</a>
-  <a class="btn-whatsapp" href="https://wa.me/${contactPhone}?text=${encodeURIComponent(t('waGreeting') + ' ' + id)}" target="_blank"><i class="fa-brands fa-whatsapp"></i> ${t('whatsapp')}</a>
+  <a class="btn-location" href="${safeUrl(location)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> ${t('lblLocation')}</a>
+  <a class="btn-photos" href="${safeUrl(photos)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-images"></i> ${t('lblPhotos')}</a>
+  <a class="btn-whatsapp" href="https://wa.me/${contactPhone}?text=${encodeURIComponent((rentalSection(item) === 'workers' ? t('workerInquiry') : t('waGreeting') + ' ') + id)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> ${t('whatsapp')}</a>
 <button type="button" class="btn-copy" data-copy-text="${escapeHtml(copyText)}"><i class="fa-solid fa-copy"></i> ${t('copyBtn')}</button>
 </div>
 
@@ -701,8 +798,43 @@ document.getElementById("filtersToggleBtn")?.addEventListener("click", () => {
 });
 
 let lastListings = null;
+let currentRentalSection = new URLSearchParams(location.search).get("section") === "workers" ? "workers" : "apartments";
+
+function updateRentalSectionUI(){
+  const workers = currentRentalSection === "workers";
+  document.querySelectorAll("[data-rental-section]").forEach(link => {
+    const active = link.dataset.rentalSection === currentRentalSection;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  document.querySelector(".page-title").textContent = t(workers ? "workersTitle" : "pageTitle");
+  document.querySelector(".page-subtitle").textContent = t(workers ? "workersSubtitle" : "pageSubtitle");
+  document.title = workers ? t("workersTitle") + " | " + (getLang() === "en" ? "Sas Real Estate Development" : "تطوير ساس العقارية") : t("pageTitleTag");
+}
+
+document.querySelectorAll("[data-rental-section]").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    currentRentalSection = link.dataset.rentalSection;
+    const url = new URL(location.href);
+    if (currentRentalSection === "workers") url.searchParams.set("section", "workers");
+    else url.searchParams.delete("section");
+    url.searchParams.delete("preview");
+    url.searchParams.delete("embed");
+    history.pushState(null, "", url);
+    renderAllCards();
+  });
+});
+
+window.addEventListener("popstate", () => {
+  currentRentalSection = new URLSearchParams(location.search).get("section") === "workers" ? "workers" : "apartments";
+  renderAllCards();
+});
 
 async function buildCards(){
+  updateRentalSectionUI();
   const cards=document.getElementById("cards");
   cards.innerHTML="";
   const listings = await getListings();
@@ -712,8 +844,10 @@ async function buildCards(){
   }
   listings.sort((a,b) => (parseInt(a.id)||0) - (parseInt(b.id)||0));
   lastListings = listings;
-  cards.innerHTML = listings.map(renderCardHTML).join("");
-  addAutoMapMarkers(listings);
+  const previewId = new URLSearchParams(location.search).get("preview");
+  const previewListing = listings.find(item => listingKey(item) === previewId) || listings.find(item => rentalSection(item) === currentRentalSection && String(item.id) === previewId);
+  if (previewListing) currentRentalSection = rentalSection(previewListing);
+  renderAllCards();
   applyPreviewParam();
 }
 
@@ -731,16 +865,20 @@ function applyPreviewParam(){
 }
 
 function renderAllCards(){
+  updateRentalSectionUI();
   if (!lastListings) return;
+  const listings = lastListings.filter(item => rentalSection(item) === currentRentalSection);
+  refreshNeighborhoodFilter(listings);
+  document.getElementById("rentalEmptyState").style.display = listings.length ? "none" : "";
   const cards = document.getElementById("cards");
-  cards.innerHTML = lastListings.map(renderCardHTML).join("");
-  addAutoMapMarkers(lastListings);
+  cards.innerHTML = listings.map(renderCardHTML).join("");
+  addAutoMapMarkers(listings);
   applyCardFilters();
 }
 
 function refreshOfficeMarkerPopup(){
   if (typeof officeMarker !== "undefined" && officeMarker){
-    officeMarker.setPopupContent(`<a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87" target="_blank">${t('officeMarkerPopup')}</a>`);
+    officeMarker.setPopupContent(`<a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87" target="_blank" rel="noopener noreferrer">${t('officeMarkerPopup')}</a>`);
   }
 }
 
@@ -755,9 +893,9 @@ function addAutoMapMarkers(listings){
     const lat = parseFloat(item.lat);
     const lng = parseFloat(item.lng);
     if (!isFinite(lat) || !isFinite(lng)) return;
-    const popup = `<span class="map-pin-label" data-goto-id="${escapeHtml(item.id)}">${escapeHtml(item.id)}</span>`;
+    const popup = `<span class="map-pin-label" data-goto-id="${escapeHtml(listingKey(item))}">${escapeHtml(item.id)}</span>`;
     const marker = L.marker([lat, lng]).addTo(RentMap).bindPopup(popup);
-    mapMarkersById[String(item.id)] = marker;
+    mapMarkersById[listingKey(item)] = marker;
   });
 }
 
@@ -789,7 +927,7 @@ function copyByRentType(targetType) {
   const targetLabel = targetRt ? rtLabel(targetRt) : targetType;
 
   const cards = Array.from(document.querySelectorAll('.card'))
-    .filter(card => (card.dataset.rentType || "").split(" ").includes(targetType));
+    .filter(card => card.style.display !== "none" && (card.dataset.rentType || "").split(" ").includes(targetType));
 
   if (!cards.length) {
     alert(`${t('noApartmentsOfType')} ${targetLabel}`);
@@ -800,6 +938,8 @@ function copyByRentType(targetType) {
     const id = card.querySelector('.card-header')?.textContent?.trim() || '';
     const priceLines = JSON.parse(card.dataset.rentOptions)
       .filter(option => option.rentType === targetType).map(rentOptionText).join('\n');
+    const tenantLine = t("tenantLabel") + ": " + rentalTenantLabel(card.dataset.tenantType);
+    const addressLine = [card.dataset.city, card.dataset.neighborhood].filter(Boolean).join(" — ");
     const floor = card.dataset.floor || '';
     const rooms = card.dataset.rooms || '';
 
@@ -821,7 +961,8 @@ function copyByRentType(targetType) {
     const availableFrom = card.dataset.availableFrom || '';
 
     return `${t('lblId')}: ${id}
-${t('lblType2')}: ${targetLabel}
+${tenantLine}
+${addressLine ? t('lblLocation') + ": " + addressLine + "\n" : ""}${t('lblType2')}: ${targetLabel}
 ${priceLines}
 ${t('lblFloor')}: ${floor}
 ${t('lblRooms')}: ${rooms}
@@ -849,6 +990,8 @@ function copyFilteredOffers() {
   const allText = cards.map(card => {
     const id = card.querySelector('.card-header')?.textContent?.trim() || '';
     const priceLines = JSON.parse(card.dataset.rentOptions).map(rentOptionText).join('\n') || t('noPriceSet');
+    const tenantLine = t("tenantLabel") + ": " + rentalTenantLabel(card.dataset.tenantType);
+    const addressLine = [card.dataset.city, card.dataset.neighborhood].filter(Boolean).join(" — ");
     const floor = card.dataset.floor || '';
     const rooms = card.dataset.rooms || '';
 
@@ -869,7 +1012,8 @@ function copyFilteredOffers() {
     const availableFrom = card.dataset.availableFrom || '';
 
     return `${t('lblId')}: ${id}
-${priceLines}
+${tenantLine}
+${addressLine ? t('lblLocation') + ": " + addressLine + "\n" : ""}${priceLines}
 ${t('lblFloor')}: ${floor}
 ${t('lblRooms')}: ${rooms}
 ${t('lblFeatures')}: ${features}\n
@@ -887,13 +1031,15 @@ ${t('lblPhotos')}: ${photoLink}`;
 
 window.addEventListener("load",buildCards);
 function applyCardFilters(){
+  const tenantType = document.getElementById("filterTenantType").value;
+  const neighborhood = document.getElementById("filterNeighborhood").value;
   const furnished = document.getElementById("filterFurnished")?.value || "";
   const elevator  = document.getElementById("filterElevator")?.value || "";
   const entrance  = document.getElementById("filterEntrance")?.value || "";
   const age       = document.getElementById("filterAge")?.value || "";
   const rentType  = document.getElementById("filterRentType")?.value || "";
   const minRooms  = parseInt(document.getElementById("filterRooms")?.value || 0);
-  
+
   const minPrice = parseInt(document.getElementById("minPriceInput")?.value || 0);
   const maxPrice = parseInt(document.getElementById("maxPriceInput")?.value || 9999999);
 
@@ -911,6 +1057,8 @@ function applyCardFilters(){
     const cardRooms     = parseInt(card.dataset.rooms || 0);
     const cardRentTypes = (card.dataset.rentType || "").split(" ").filter(Boolean);
 
+    if(tenantType && card.dataset.tenantType !== tenantType) show = false;
+    if(neighborhood && card.dataset.neighborhoodKey !== neighborhood) show = false;
     if(furnished && cardFurnished !== furnished) show = false;
     const isGroundFloor = (cardFloor || "").trim() === "1";
     if(elevator && !isGroundFloor && cardElevator !== elevator) show = false;
@@ -932,7 +1080,7 @@ function applyCardFilters(){
 }
 
 function resetFilters(){
-  ["filterFurnished","filterElevator","filterEntrance","filterAge","filterRentType","filterRooms"].forEach(id=>{
+  ["filterTenantType","filterNeighborhood","filterFurnished","filterElevator","filterEntrance","filterAge","filterRentType","filterRooms"].forEach(id=>{
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
@@ -946,6 +1094,8 @@ function resetFilters(){
 
 /* ربط الفلاتر */
 [
+  "filterTenantType",
+  "filterNeighborhood",
   "filterFurnished",
   "filterElevator",
   "filterEntrance",
@@ -1006,6 +1156,7 @@ document.getElementById("sortSelect").addEventListener("change", function () {
     <a href="https://wa.me/966534108666"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="whatsapp">واتساب</span></a>
     <a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87"><i class="fa-solid fa-location-dot"></i> <span data-i18n="officeLocation">موقع المكتب</span></a>
   </div>
+  <small id="addressAttribution" style="display:none;"><span data-i18n="addressCredits">بيانات العناوين</span> © <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a> / <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></small>
   <small>© <span id="footerYear"></span> <span data-i18n="footerRights">تطوير ساس العقارية - جميع الحقوق محفوظة</span></small>
 </footer>
 
