@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-eINsLJ3FLT1ZmrmrC3AN7oiCst898iG5rNJ49vSLUmE=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-YIDiJV08Xe6q0k6mdhpgGk58uv7eT4GoVRqziwK04jw=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
@@ -24,6 +24,9 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="searchable-address.js"></script>
+<link rel="stylesheet" href="searchable-address.css">
+<script src="data/saudi-addresses.js"></script>
 
 <style>
 
@@ -991,6 +994,8 @@ const CATEGORIES = {
       {key:"asking", label:"السوم", type:"text"},
       {key:"price", label:"السعر", type:"number"},
       {key:"location", label:"رابط الموقع (خرائط جوجل)", type:"url", wide:true},
+      {key:"city", label:"المدينة", type:"text"},
+      {key:"neighborhood", label:"الحي", type:"text"},
       {key:"photos", label:"رابط الصور (Google Drive)", type:"url", wide:true},
       {key:"notes", label:"تفاصيل اضافية", type:"textarea", wide:true}
     ],
@@ -1044,6 +1049,8 @@ const CATEGORIES = {
       {key:"price", label:"السعر", type:"number"},
       {key:"pricePerMeter", label:"سعر المتر", type:"text", computed:true},
       {key:"location", label:"رابط الموقع (خرائط جوجل)", type:"url", wide:true},
+      {key:"city", label:"المدينة", type:"text"},
+      {key:"neighborhood", label:"الحي", type:"text"},
       {key:"photos", label:"رابط الصور (Google Drive)", type:"url", wide:true},
       {key:"specs", label:"مواصفات العقار", type:"textarea", wide:true},
       {key:"notes", label:"الملاحظات", type:"textarea", wide:true}
@@ -1777,15 +1784,50 @@ function resetLocationAddress(){
   locationAddressState.status.textContent = "";
 }
 
+function refreshNeighborhoodOptions(clear = false){
+  const state = locationAddressState;
+  if (!state) return;
+  if (clear) state.neighborhood.value = "";
+  const districts = (window.SAUDI_ADDRESSES || {})[state.city.value];
+  const names = new Set(Array.isArray(districts) ? districts : []);
+  lastDocs.forEach(doc => {
+    const d = doc.data();
+    if (d.city === state.city.value && typeof d.neighborhood === "string" && d.neighborhood.trim()) names.add(d.neighborhood.trim());
+  });
+  state.neighborhoodList.replaceChildren(...Array.from(names).sort((a,b) => a.localeCompare(b, "ar")).map(name => new Option(name, name)));
+  state.neighborhood.placeholder = state.city.value ? "اختر الحي من القائمة أو اكتب اسمه" : "اختر المدينة أولًا";
+}
+
 function wireLocationAddress(){
   resetLocationAddress();
   locationAddressState = null;
   const location = document.getElementById("f_location");
-  const city = document.getElementById("f_city");
+  const oldCity = document.getElementById("f_city");
+  let city = oldCity;
   const neighborhood = document.getElementById("f_neighborhood");
   if (!location || !city || !neighborhood) return;
-  city.maxLength = neighborhood.maxLength = 200;
-  city.placeholder = neighborhood.placeholder = "يتعبأ تلقائيًا أو اكتب يدويًا";
+  city = document.createElement("input");
+  city.type = "text";
+  city.maxLength = 200;
+  city.placeholder = "اكتب جزءًا من اسم المدينة";
+  city.id = "f_city";
+
+  const cityNames = Object.keys(window.SAUDI_ADDRESSES || {});
+  cityNames.sort((a,b) => a.localeCompare(b, "ar"));
+
+  city.value = oldCity.value;
+  oldCity.replaceWith(city);
+  makeAddressSearch(city, () => cityNames);
+  neighborhood.maxLength = 200;
+  const neighborhoodList = document.createElement("datalist");
+  neighborhoodList.id = "rentalNeighborhoodOptions";
+  neighborhood.setAttribute("list", neighborhoodList.id);
+  neighborhood.setAttribute("autocomplete", "off");
+  neighborhood.parentElement.appendChild(neighborhoodList);
+  makeAddressSearch(neighborhood, () => Array.from(neighborhoodList.options, o => o.value));
+  const hint = document.createElement("small");
+  hint.textContent = "اختر المدينة ثم اختر الحي من الاقتراحات أو اكتب اسم حي غير موجود.";
+  neighborhood.parentElement.appendChild(hint);
 
   const refresh = document.createElement("button");
   refresh.type = "button";
@@ -1795,11 +1837,17 @@ function wireLocationAddress(){
   status.setAttribute("role", "status");
   location.parentElement.append(refresh, status);
   const state = {
-    location, city, neighborhood, status, version: 0,
+    location, city, neighborhood, neighborhoodList, status, version: 0,
     manual: { city: false, neighborhood: false },
     url: "", result: null, pending: null, timer: null
   };
   locationAddressState = state;
+  refreshNeighborhoodOptions();
+  city.addEventListener("input", () => {
+    state.manual.city = true;
+    state.manual.neighborhood = true;
+    refreshNeighborhoodOptions(true);
+  });
   [city, neighborhood].forEach(input => {
     input.addEventListener("input", () => {
       state.manual[input === city ? "city" : "neighborhood"] = true;
@@ -1851,6 +1899,7 @@ async function fillLocationAddress(onlyEmpty = false){
         state[key].value = result[key] || "";
       }
     });
+    refreshNeighborhoodOptions();
     state.status.textContent = result.city && result.neighborhood
       ? "تم جلب المدينة والحي، ويمكنك تعديلهما."
       : result.addressWarning === "address_service_unconfigured"
@@ -1946,6 +1995,7 @@ function resetForm(){
   editingDocId = null;
   editingOriginalLocation = "";
   document.getElementById("listingForm").reset();
+  refreshNeighborhoodOptions(true);
   const sectionField = document.getElementById("f_rentalSection");
   if (sectionField) sectionField.disabled = false;
   document.querySelectorAll("#listingForm .extra-rent-payment").forEach(row => row.remove());
@@ -2228,6 +2278,7 @@ function editListing(docId, data){
     ageYearsEl.value = data.ageYears || "";
     ageYearsEl.style.display = data.ageType === "سنوات" ? "" : "none";
   }
+  refreshNeighborhoodOptions();
   wireElevatorVisibility();
   document.getElementById("f_id").disabled = true;
   const copyCountField = document.getElementById("copyCountField");

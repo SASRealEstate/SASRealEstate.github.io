@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-LdNlYEj56c4YpyiUkcKWaHlQK2D+M0o3ecaeVdhhncQ=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' 'sha256-k5EcbLv60KE2zlDpE6p0QsttjZLg4PpsvrcBAGMqQpw=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-LdNlYEj56c4YpyiUkcKWaHlQK2D+M0o3ecaeVdhhncQ=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-axrYRwo5PSgZTbBT05R9vWbz+JLeRfw9ghn3dOOBph8=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex, nofollow">
@@ -29,6 +29,8 @@ try{
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="searchable-address.js"></script>
+<link rel="stylesheet" href="searchable-address.css">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="style.css">
@@ -56,6 +58,14 @@ try{
 
 <div class="filters-panel">
   <div class="filters-wrapper">
+    <div class="filter-field">
+      <label for="filterCity">المدينة</label>
+      <input id="filterCity" type="text" maxlength="200" placeholder="ابحث عن المدينة">
+    </div>
+    <div class="filter-field">
+      <label for="filterNeighborhood">الحي</label>
+      <input id="filterNeighborhood" type="text" maxlength="200" placeholder="ابحث عن الحي">
+    </div>
 
     <div class="filter-field">
       <label for="filterType">نوع العقار</label>
@@ -183,6 +193,19 @@ async function getListings(){
   }
 }
 
+let addressFilterListings = [];
+function cityMatches(value, query){
+  return addressSearchKey(value).includes(addressSearchKey(query));
+}
+makeAddressSearch(document.getElementById("filterCity"), () => addressFilterListings.map(d => String(d.city || "").trim()).filter(Boolean));
+makeAddressSearch(document.getElementById("filterNeighborhood"), () => {
+  const city = document.getElementById("filterCity").value;
+  return addressFilterListings.filter(d => cityMatches(d.city, city)).map(d => String(d.neighborhood || "").trim()).filter(Boolean);
+});
+document.getElementById("filterCity").addEventListener("input", () => {
+  document.getElementById("filterNeighborhood").value = "";
+});
+
 function renderCardHTML(item){
   const {id, type, offerType, location, planNumber, planName, parcelNumber,
          length, width, area, specs, facades, asking, price, pricePerMeter, photos, notes} = item;
@@ -212,6 +235,8 @@ function renderCardHTML(item){
   return `
 <div class="card"
   data-id="${escapeHtml(id)}"
+  data-city="${escapeHtml(item.city || "")}"
+  data-neighborhood="${escapeHtml(item.neighborhood || "")}"
   data-type="${escapeHtml(type)}"
   data-price="${escapeHtml(price)}"
   data-area="${escapeHtml(area)}">
@@ -266,6 +291,7 @@ async function buildCards(){
     return;
   }
   listings.sort((a,b) => (parseInt(a.id)||0) - (parseInt(b.id)||0));
+  addressFilterListings = listings;
   cards.innerHTML = listings.map(renderCardHTML).join("");
   addAutoMapMarkers(listings);
   applyFilters();
@@ -326,7 +352,7 @@ function syncMapMarkersWithFilters(){
 }
 
 function resetFilters(){
-  ["filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"].forEach(id=>{
+  ["filterCity","filterNeighborhood","filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"].forEach(id=>{
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
@@ -334,6 +360,8 @@ function resetFilters(){
 }
 
 function applyFilters(){
+  const city = document.getElementById("filterCity").value;
+  const neighborhood = document.getElementById("filterNeighborhood").value;
   const type = document.getElementById("filterType")?.value || "";
   const minPrice = parseInt(document.getElementById("minPriceInput")?.value || 0);
   const maxPrice = parseInt(document.getElementById("maxPriceInput")?.value || 9999999999);
@@ -346,6 +374,8 @@ function applyFilters(){
     const cardPrice = parseInt((card.dataset.price || "0").replace(/[^0-9]/g,"")) || 0;
     const cardArea = parseInt((card.dataset.area || "0").replace(/[^0-9]/g,"")) || 0;
 
+    if(city && !cityMatches(card.dataset.city, city)) show = false;
+    if(neighborhood && !cityMatches(card.dataset.neighborhood, neighborhood)) show = false;
     if(type && cardType !== type) show = false;
     if(cardPrice < minPrice || cardPrice > maxPrice) show = false;
     if(cardArea < minArea || cardArea > maxArea) show = false;
@@ -356,7 +386,7 @@ function applyFilters(){
   syncMapMarkersWithFilters();
 }
 
-["filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"]
+["filterCity","filterNeighborhood","filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"]
   .forEach(id => {
     document.getElementById(id)?.addEventListener("change", applyFilters);
     document.getElementById(id)?.addEventListener("input", applyFilters);

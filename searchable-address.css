@@ -1,0 +1,6 @@
+.address-search{position:relative;min-width:0;width:100%}
+.address-search>input{width:100%;box-sizing:border-box}
+.address-search-options{position:absolute;inset-inline:0;top:100%;z-index:1000;max-height:240px;overflow:auto;background:var(--card,var(--cream,#fff));color:var(--ink,#222);border:1px solid var(--line,#ccc);border-radius:8px;box-shadow:0 6px 18px #0002}
+.address-search-options[hidden]{display:none}
+.address-search-options>[role=option]{padding:10px 12px;cursor:pointer;text-align:start}
+.address-search-options>[role=option]:hover,.address-search-options>[aria-selected=true]{background:var(--olive,#55601c);color:#fff}

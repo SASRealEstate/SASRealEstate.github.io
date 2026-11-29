@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-4kLpIzP6ONxlu7ezesa+mDLvbWPepwHsRwq8Idjbw8c=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-S0va7tusBe+/IGXCZHsgLqla8HgMqvrXDTfMV4NVaOY=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-S0va7tusBe+/IGXCZHsgLqla8HgMqvrXDTfMV4NVaOY=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-WncMZvt5Db/was6c1qDeYQUHwiQq3vEEwv6Kyis7ifo=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link rel="icon" href="Logo.png" type="image/png">
@@ -32,6 +32,8 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="searchable-address.js"></script>
+<link rel="stylesheet" href="searchable-address.css">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet"
@@ -109,8 +111,13 @@
     </div>
 
     <div class="filter-field">
+      <label for="filterCity" data-i18n="cityFilter">المدينة</label>
+      <input id="filterCity" type="text" maxlength="200" placeholder="ابحث عن المدينة">
+    </div>
+
+    <div class="filter-field">
       <label for="filterNeighborhood" data-i18n="neighborhoodFilter">الحي</label>
-      <select id="filterNeighborhood"><option value="" data-i18n="all">الكل</option></select>
+      <input id="filterNeighborhood" type="text" maxlength="200" placeholder="ابحث عن الحي">
     </div>
 
     <div class="filter-field">
@@ -285,6 +292,7 @@ const TRANSLATIONS = {
   pageTitle:{ar:"قائمة الشقق للإيجار", en:"Apartments for Rent"},
   pageSubtitle:{ar:"تصفح كل الشقق المتاحة للإيجار وفلترها حسب احتياجك", en:"Browse all available rental apartments and filter by your needs"},
   notice1:{ar:"📌 ملاحظة: الأسعار والمعلومات يتم تحديثها بشكل دوري - للتأكد من توفر العقار يرجى التواصل معنا على واتساب الرقم اعلى الصفحه.", en:"📌 Note: Prices and details are updated periodically - to confirm availability please contact us via WhatsApp using the number at the top of the page."},
+  cityFilter:{ar:"المدينة", en:"City"},
   neighborhoodFilter:{ar:"الحي", en:"Neighborhood"},
   addressCredits:{ar:"بيانات العناوين", en:"Address data"},
   filterRentType:{ar:"نوع الإيجار", en:"Rent Type"},
@@ -612,28 +620,20 @@ function neighborhoodKey(city, neighborhood){
   return JSON.stringify([normalize(city), normalize(neighborhood)]);
 }
 
+let addressFilterListings = [];
+function cityMatches(value, query){
+  return addressSearchKey(value).includes(addressSearchKey(query));
+}
+makeAddressSearch(document.getElementById("filterCity"), () => addressFilterListings.map(d => String(d.city || "").trim()).filter(Boolean));
+makeAddressSearch(document.getElementById("filterNeighborhood"), () => {
+  const city = document.getElementById("filterCity").value;
+  return addressFilterListings.filter(d => cityMatches(d.city, city)).map(d => String(d.neighborhood || "").trim()).filter(Boolean);
+});
+document.getElementById("filterCity").addEventListener("input", () => {
+  document.getElementById("filterNeighborhood").value = "";
+});
 function refreshNeighborhoodFilter(listings){
-  const select = document.getElementById("filterNeighborhood");
-  const selected = select.value;
-  const choices = new Map();
-  listings.forEach(item => {
-    const neighborhood = String(item.neighborhood || "").trim();
-    const city = String(item.city || "").trim();
-    if (neighborhood){
-      choices.set(neighborhoodKey(city, neighborhood), [city, neighborhood].filter(Boolean).join(" — "));
-    }
-  });
-  const all = document.createElement("option");
-  all.value = "";
-  all.textContent = t("all");
-  select.replaceChildren(all);
-  Array.from(choices).sort((a, b) => a[1].localeCompare(b[1], getLang())).forEach(([key, label]) => {
-    const option = document.createElement("option");
-    option.value = key;
-    option.textContent = label;
-    select.appendChild(option);
-  });
-  select.value = choices.has(selected) ? selected : "";
+  addressFilterListings = listings;
   const credit = document.getElementById("addressAttribution");
   if (credit) credit.style.display = listings.some(item => item.addressSource === "geoapify") ? "" : "none";
 }
@@ -1032,6 +1032,7 @@ ${t('lblPhotos')}: ${photoLink}`;
 window.addEventListener("load",buildCards);
 function applyCardFilters(){
   const tenantType = document.getElementById("filterTenantType").value;
+  const city = document.getElementById("filterCity").value;
   const neighborhood = document.getElementById("filterNeighborhood").value;
   const furnished = document.getElementById("filterFurnished")?.value || "";
   const elevator  = document.getElementById("filterElevator")?.value || "";
@@ -1058,7 +1059,8 @@ function applyCardFilters(){
     const cardRentTypes = (card.dataset.rentType || "").split(" ").filter(Boolean);
 
     if(tenantType && card.dataset.tenantType !== tenantType) show = false;
-    if(neighborhood && card.dataset.neighborhoodKey !== neighborhood) show = false;
+    if(city && !cityMatches(card.dataset.city, city)) show = false;
+    if(neighborhood && !cityMatches(card.dataset.neighborhood, neighborhood)) show = false;
     if(furnished && cardFurnished !== furnished) show = false;
     const isGroundFloor = (cardFloor || "").trim() === "1";
     if(elevator && !isGroundFloor && cardElevator !== elevator) show = false;
@@ -1080,7 +1082,7 @@ function applyCardFilters(){
 }
 
 function resetFilters(){
-  ["filterTenantType","filterNeighborhood","filterFurnished","filterElevator","filterEntrance","filterAge","filterRentType","filterRooms"].forEach(id=>{
+  ["filterTenantType","filterCity","filterNeighborhood","filterFurnished","filterElevator","filterEntrance","filterAge","filterRentType","filterRooms"].forEach(id=>{
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
@@ -1095,6 +1097,7 @@ function resetFilters(){
 /* ربط الفلاتر */
 [
   "filterTenantType",
+  "filterCity",
   "filterNeighborhood",
   "filterFurnished",
   "filterElevator",
