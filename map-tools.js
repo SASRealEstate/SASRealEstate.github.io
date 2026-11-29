@@ -13,8 +13,8 @@ window.SASMapTools = (function(){
   const text = key => words[key][document.documentElement.lang === "en" ? "en" : "ar"];
   function addOfficeMarker(map){
     const icon = L.divIcon({
-      className:"sas-office-marker", iconSize:[44,56], iconAnchor:[22,55], popupAnchor:[0,-48],
-      html:'<svg width="44" height="56" viewBox="0 0 44 56" aria-hidden="true"><path d="M22 54S2 34 2 22a20 20 0 1 1 40 0c0 12-20 32-20 32Z" fill="#c62828" stroke="white" stroke-width="2"/><path d="M13 12h18v24H13z" fill="white"/><path d="M17 16h3v3h-3zm7 0h3v3h-3zm-7 6h3v3h-3zm7 0h3v3h-3zm-7 6h3v3h-3zm7 0h3v3h-3zm-5 4h6v4h-6z" fill="#c62828"/></svg>'
+      className:"sas-office-marker", iconSize:[56,64], iconAnchor:[28,63], popupAnchor:[0,-54],
+      html:'<span class="sas-office-logo"><img src="Logo.png" width="48" height="40" alt="" draggable="false"></span>'
     });
     return L.marker([18.275406366370408,42.59176906998552], {
       icon, title:text("office"), alt:text("office"), zIndexOffset:1000
