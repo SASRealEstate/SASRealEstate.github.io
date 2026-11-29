@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-BPAjzZYguQmMxf18lQY0kH4RPRgl+QKN4yinAkAWmcc=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-Rdbk+JYkAJbbB/kBFLVmgJl6MsOF2X6RkuCnvtREE9o=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-Rdbk+JYkAJbbB/kBFLVmgJl6MsOF2X6RkuCnvtREE9o=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-f59GpNv7eEPJbM2AbrY54IXH2bhj16Q1xJa7jOPSEhs=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link rel="icon" href="Logo.png" type="image/png">
@@ -294,6 +294,7 @@ const TRANSLATIONS = {
   pageTitleTag:{ar:"قائمة شقق الإيجار | تطوير ساس العقارية", en:"Apartments for Rent | Sas Real Estate Development"},
   callNow:{ar:"اتصل الآن", en:"Call Now"},
   whatsapp:{ar:"واتساب", en:"WhatsApp"},
+  contactOffer:{ar:"تواصل", en:"Contact"},
   officeLocation:{ar:"موقع المكتب", en:"Office Location"},
   home:{ar:"الرئيسية", en:"Home"},
   copyFiltered:{ar:"نسخ العروض المطابقة للفلاتر", en:"Copy Filtered Offers"},
@@ -789,7 +790,7 @@ ${hasFeatureValue(entrance) ? `<div data-feature="entrance"><i class="fa-solid f
 <div class="card-actions">
   <a class="btn-location" href="${safeUrl(location)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-location-dot"></i> ${t('lblLocation')}</a>
   <a class="btn-photos" href="${safeUrl(photos)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-images"></i> ${t('lblPhotos')}</a>
-  <a class="btn-whatsapp" href="https://wa.me/${contactPhone}?text=${encodeURIComponent((rentalSection(item) === 'workers' ? t('workerInquiry') : t('waGreeting') + ' ') + id)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> ${t('whatsapp')}</a>
+  <a class="btn-whatsapp" href="https://wa.me/${contactPhone}?text=${encodeURIComponent((rentalSection(item) === 'workers' ? t('workerInquiry') : t('waGreeting') + ' ') + id)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> ${t('contactOffer')}</a>
 <button type="button" class="btn-copy" data-copy-text="${escapeHtml(copyText)}"><i class="fa-solid fa-copy"></i> ${t('copyBtn')}</button>
 </div>
 
