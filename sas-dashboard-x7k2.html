@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-nwSoQkkV8Hi1mkue8LHonqyzSW6p5niqUvKFetb5mLo=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-eINsLJ3FLT1ZmrmrC3AN7oiCst898iG5rNJ49vSLUmE=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
@@ -1984,7 +1984,7 @@ async function getNextListingId(scope = listingNumberScope()){
     const snap = await tx.get(counterRef);
     const current = Math.max(snap.exists ? Number(snap.data()[counterField]) || 0 : 0, fallbackSeed);
     const next = current + 1;
-    tx.set(counterRef, { [counterField]: next }, { merge: true });
+    tx.set(counterRef, { [counterField]: next, lastBrokerNumber: myBrokerNumber }, { merge: true });
     return String(next);
   });
 }
@@ -2721,7 +2721,7 @@ function renderOwnerPropertiesPreview(ownerNumber){
   const props = ownerPropertiesIndex[ownerNumber] || [];
   wrap.innerHTML = props.map(p => {
     const label = CATEGORIES[p.category]?.label || p.category;
-    return `<span class="property-chip chip-${p.category}">${label} - رقم ${p.number}</span>`;
+    return `<span class="property-chip chip-${escapeHtml(p.category)}">${escapeHtml(label)} - رقم ${escapeHtml(p.number)}</span>`;
   }).join("") || `<span style="color:var(--muted); font-size:.82rem;">لا توجد عقارات مرتبطة بعد</span>`;
 }
 
@@ -2946,7 +2946,7 @@ function renderBrokerPropertiesPreview(brokerNumber){
   const props = brokerPropertiesIndex[brokerNumber] || [];
   wrap.innerHTML = props.map(p => {
     const label = CATEGORIES[p.category]?.label || p.category;
-    return `<span class="property-chip chip-${p.category}">${label} - رقم ${p.number}</span>`;
+    return `<span class="property-chip chip-${escapeHtml(p.category)}">${escapeHtml(label)} - رقم ${escapeHtml(p.number)}</span>`;
   }).join("") || `<span style="color:var(--muted); font-size:.82rem;">لا توجد عقارات مرتبطة بعد</span>`;
 }
 

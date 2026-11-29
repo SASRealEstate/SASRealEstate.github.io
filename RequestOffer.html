@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-90yP/AErY8Xaygt3Wmt6t2/GmyluQEL70by/VJ9FC5o=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-bjoZVb35RJCkN5qpZJsv2pOdrDuxjrz5Kdht4tI0e/A=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link rel="icon" href="Logo.png" type="image/png">
@@ -806,12 +806,19 @@ function resetLocationsContainer(){
 }
 resetLocationsContainer();
 
-async function getNextRequestNumber(){
+async function submitPropertyRequest(data){
   const counterRef = db.collection("counters").doc("propertyRequests");
-  return db.runTransaction(async (tx) => {
+  return db.runTransaction(async tx => {
     const snap = await tx.get(counterRef);
     const next = (snap.exists ? (snap.data().count || 0) : 0) + 1;
     tx.set(counterRef, { count: next }, { merge: true });
+    tx.set(db.collection("propertyRequests").doc(String(next)), { ...data, requestNumber: next });
+    tx.set(db.collection("customers").doc(data.phoneKey), {
+      phone: data.phone,
+      lastRequestAt: firebase.firestore.FieldValue.serverTimestamp(),
+      lastRequestNumber: next,
+      requestCount: firebase.firestore.FieldValue.increment(1)
+    }, { merge: true });
     return next;
   });
 }
@@ -926,20 +933,7 @@ document.getElementById("requestForm").addEventListener("submit", async function
   submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جارٍ الإرسال...';
 
   try{
-    const requestNumber = await getNextRequestNumber();
-    data.requestNumber = requestNumber;
-
-    const customerData = {
-      phone: data.phone,
-      lastRequestAt: firebase.firestore.FieldValue.serverTimestamp(),
-      requestCount: firebase.firestore.FieldValue.increment(1)
-    };
-    if (data.name) customerData.name = data.name;
-
-    const batch = db.batch();
-    batch.set(db.collection("propertyRequests").doc(String(requestNumber)), data);
-    batch.set(db.collection("customers").doc(phoneKey), customerData, { merge: true });
-    await batch.commit();
+    const requestNumber = await submitPropertyRequest(data);
 
     document.getElementById("requestForm").reset();
     document.getElementById("financingQuestionnaire").style.display = "none";
