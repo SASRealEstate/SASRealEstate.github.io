@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' 'sha256-zgNAD0y7VuAXq0Q3yHRU60aSKq+pktnZ0S5jE0gpaNw=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-0OpJ9RkXThhNneTeYBgUQGr8uTiD0Cn/1aqpR0bhLec=' 'sha256-2WcKLg43X6FtvbUppt0Qah0Y1CGdzXgZ9yG9Mg/9iWo=' 'sha256-3xxksvb3m5sgxPUUhXewFpkpcX33qz1RaHOFc5dMZlM=' 'sha256-8bG6TdMppMVfM2x1XY9UzaAGTMgpHdMAGpY1A4e0Y64=' 'sha256-HNz1hCy7o/d6BL1A0RZTi9gh+6pIA1gvKnK+VlWp1C8=' 'sha256-IH5wa/8MeKDV6vvCWayo2BONoqFrmC9DdTGTYBfzAtk=' 'sha256-LRl3e/DajLGF5y3hqUhZ5WB1tyukCiOm2usCl3daJZU=' 'sha256-QBqlDolIiE+l/2vwyRtLK+eHObz5kOqkRM3SzcRc/Rk=' 'sha256-YAUIq0Q/mw1Gpn+kFvcQeokYT5yTlNDSva0EtriXm4o=' 'sha256-gvPPOQn8hXTBCF6H3uF5/NiVk4n/xkIal0KhpfxU8Bw=' 'sha256-l9pOIbqk2mqrmvitz5RkZX8xRDt5fwaamARy5HIxNzw=' 'sha256-opeXMvlu5Fv6YkqP8ANz8SoynH+YCkHRNMUx/K1IID0=' 'sha256-wmAKcgoFcBBZDv2CNhaJjUqiBMuz7BZnfPxfHkqd/LQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src 'self' https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 
@@ -402,6 +402,11 @@ button{ cursor:pointer; border:none; }
 
     <div class="tabs" id="modeTabs"></div>
 
+    <div id="listingsSection">
+
+      <div class="tabs" id="categoryTabs"></div>
+      <div class="tabs" id="rentalSubTabs" style="display:none;"></div>
+
     <section id="thumbnailsSection" class="panel" style="display:none;" aria-labelledby="thumbnailHeading">
       <h2 id="thumbnailHeading">أغلفة شقق الإيجار</h2>
       <p>اختر صورة الغلاف يدويًا لكل شقة، ثم اعتمدها لتظهر للزبائن. يمكنك اختيار الغلاف للنشط والمؤرشف، وأثناء رفع الصور أيضًا.</p>
@@ -417,9 +422,7 @@ button{ cursor:pointer; border:none; }
       <div id="thumbnailGrid" class="thumbnail-grid"></div>
     </section>
 
-    <div id="listingsSection">
-
-      <div class="tabs" id="categoryTabs"></div>
+      <div id="listingEditorContent">
 
       <div class="panel">
         <h2><i class="fa-solid fa-plus"></i> <span id="formTitle">إضافة عرض جديد</span></h2>
@@ -476,6 +479,7 @@ button{ cursor:pointer; border:none; }
         </div>
       </div>
 
+      </div>
     </div>
 
     <div id="ownersSection" style="display:none;">
@@ -1331,7 +1335,6 @@ function renderModeTabs(){
   wrap.innerHTML = "";
   const modes = [
     {key:"listings", label:"العروض", icon:"fa-building"},
-    {key:"thumbnails", label:"أغلفة شقق الإيجار", icon:"fa-image"},
     {key:"owners", label:"الملاك", icon:"fa-users"},
     {key:"brokers", label:"الوسطاء", icon:"fa-handshake"},
     {key:"requests", label:"طلبات العقار", icon:"fa-inbox"},
@@ -1339,7 +1342,7 @@ function renderModeTabs(){
   ];
   modes.forEach(m => {
     const btn = document.createElement("button");
-    btn.className = "tab-btn" + (m.key === currentMode ? " active" : "");
+    btn.className = "tab-btn" + (m.key === (currentMode === "thumbnails" ? "listings" : currentMode) ? " active" : "");
     btn.innerHTML = `<i class="fa-solid ${m.icon}"></i> ${m.label}`;
     btn.addEventListener("click", () => switchMode(m.key));
     wrap.appendChild(btn);
@@ -1351,12 +1354,14 @@ async function switchMode(mode){
   if (mode !== "thumbnails") window.RentalThumbnailAdmin?.stop();
   currentMode = mode;
   renderModeTabs();
-  document.getElementById("listingsSection").style.display = mode === "listings" ? "block" : "none";
+  document.getElementById("listingsSection").style.display = ["listings", "thumbnails"].includes(mode) ? "block" : "none";
+  document.getElementById("listingEditorContent").style.display = mode === "listings" ? "block" : "none";
   document.getElementById("ownersSection").style.display = mode === "owners" ? "block" : "none";
   document.getElementById("brokersSection").style.display = mode === "brokers" ? "block" : "none";
   document.getElementById("requestsSection").style.display = mode === "requests" ? "block" : "none";
   document.getElementById("bankRepsSection").style.display = mode === "bankReps" ? "block" : "none";
   document.getElementById("thumbnailsSection").style.display = mode === "thumbnails" ? "block" : "none";
+  renderRentalSubTabs();
   if (mode === "thumbnails") await window.RentalThumbnailAdmin.open();
   if (mode === "owners"){
     renderOwnerCategoryFilter();
@@ -1397,9 +1402,27 @@ function renderTabs(){
     btn.addEventListener("click", () => switchCategory(tab.key));
     wrap.appendChild(btn);
   });
+  renderRentalSubTabs();
+}
+
+function renderRentalSubTabs(){
+  const wrap = document.getElementById("rentalSubTabs");
+  wrap.replaceChildren();
+  const visible = userRole === "admin" && currentCategory === "rent" && currentRentalSection === "apartments";
+  wrap.style.display = visible ? "flex" : "none";
+  if (!visible) return;
+  [{key:"listings",label:"العروض"},{key:"thumbnails",label:"أغلفة شقق الإيجار"}].forEach(tab => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "tab-btn" + (currentMode === tab.key ? " active" : "");
+    button.textContent = tab.label;
+    button.addEventListener("click", () => switchMode(tab.key));
+    wrap.appendChild(button);
+  });
 }
 
 async function switchCategory(key){
+  if (currentMode === "thumbnails") await switchMode("listings");
   if (userRole === "broker") key = "rent";
   const version = ++categorySwitchVersion;
   currentRentalSection = key === "workers" ? "workers" : "apartments";
