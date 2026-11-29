@@ -3,18 +3,19 @@
   const model = window.RentalThumbnail;
   const el = id => document.getElementById(id);
   let listings = [], reviews = new Map(), running = false, stopRequested = false, epoch = 0;
-  let modal = null;
+  let modal = null, coverCategory = "rent", readyCategory = null;
   const user = () => auth.currentUser && userRole === "admin" ? auth.currentUser.uid : null;
   const message = text => { el("thumbnailProgress").textContent = text; };
   function guard(uid, version){
     if (!uid || user() !== uid || version !== epoch) throw new Error("انتهت جلسة المراجعة.");
   }
   async function call(action, id, extra = {}){
-    const uid = user(), version = epoch;
+    const uid = user(), version = epoch, category = coverCategory;
     guard(uid, version);
+    if (category !== "rent" && action !== "thumbnailCapabilities" && readyCategory !== category) throw new Error("حدّث AppsScriptComplete.gs وانشر إصدارًا جديدًا لتفعيل أغلفة هذا القسم.");
     const response = await fetch(PHOTO_UPLOAD_URL, {
       method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"},
-      body:JSON.stringify({...extra, action, listingDocId:id, idToken:await auth.currentUser.getIdToken()})
+      body:JSON.stringify({...extra, action, category, listingDocId:id, idToken:await auth.currentUser.getIdToken()})
     });
     const result = await response.json();
     guard(uid, version);
@@ -23,12 +24,12 @@
       error.code = result.code;
       throw error;
     }
-    if (result.review) reviews.set(id, result.review);
+    if (result.review) reviews.set(model.key({docId:id}, category), result.review);
     return result;
   }
   function currentReview(item){
-    const review = reviews.get(item.docId);
-    return model.matches(review, item) ? review : null;
+    const review = reviews.get(model.key(item, coverCategory));
+    return model.matches(review, item, coverCategory) ? review : null;
   }
   function visibleListings(){
     const status = el("thumbnailListingStatus").value;
@@ -84,7 +85,7 @@
         await call("thumbnailApprove", item.docId); render();
       }, running));
       if (review) actions.appendChild(button("إزالة الغلاف", async () => {
-        await call("thumbnailRemove", item.docId); reviews.delete(item.docId); render();
+        await call("thumbnailRemove", item.docId); reviews.delete(model.key(item, coverCategory)); render();
       }, running));
       details.append(title, status, actions); card.appendChild(details); grid.appendChild(card);
     }
@@ -211,11 +212,23 @@
   async function open(){
     if (!user() || running) return;
     const uid = user(), version = ++epoch;
+    coverCategory = currentCategory === "rent" && currentRentalSection === "workers" ? "workers" : currentCategory;
+    readyCategory = null;
+    listings = []; reviews.clear(); el("thumbnailGrid").replaceChildren();
+    const collection = ["rent","workers"].includes(coverCategory) ? "listings" : coverCategory;
+    el("thumbnailHeading").textContent = "أغلفة " + cat().label;
     message("جارٍ تحميل العروض والأغلفة...");
     try {
-      const [offers, proposals] = await Promise.all([db.collection("listings").get(), db.collection("rentalThumbnailReviews").get()]);
+      if (coverCategory !== "rent") {
+        try {
+          const support = await call("thumbnailCapabilities", "");
+          if (!Array.isArray(support.categories) || !support.categories.includes(coverCategory)) throw new Error("Unsupported cover category");
+          readyCategory = coverCategory;
+        } catch (error) { throw new Error("حدّث AppsScriptComplete.gs وانشر إصدارًا جديدًا لتفعيل أغلفة هذا القسم."); }
+      }
+      const [offers, proposals] = await Promise.all([db.collection(collection).get(), db.collection("rentalThumbnailReviews").get()]);
       guard(uid, version);
-      listings = offers.docs.map(doc => ({...doc.data(), docId:doc.id})).filter(model.apartment)
+      listings = offers.docs.map(doc => ({...doc.data(), docId:doc.id})).filter(item => model.inCategory(item, coverCategory))
         .sort((a,b) => Number(a.id || a.docId) - Number(b.id || b.docId));
       reviews = new Map(proposals.docs.map(doc => [doc.id, doc.data()]));
       render(); message("تم تحميل " + listings.length + " عرض. اختر الغلاف يدويًا ثم اعتمده لإظهاره للزبائن.");

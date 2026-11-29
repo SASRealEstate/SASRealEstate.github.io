@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-LajAFpJpQ90XkLGwLC1/ZigcvaXnliSD1qpVKD/NIOM=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' 'sha256-z0TIQfHKc3zB+troz9j++bOX8JgxB3dVCRphdVNQxbQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-Df4tfp7Z8W1P2wK/2X74oT/SK5b/0B2hqSH861BT8YE=' 'sha256-LajAFpJpQ90XkLGwLC1/ZigcvaXnliSD1qpVKD/NIOM=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex, nofollow">
@@ -29,13 +29,16 @@ try{
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="rental-thumbnail-common.js?v=b51cd3f22db7"></script>
+<script src="rental-thumbnail-public.js?v=4fe6b25b6e28"></script>
+<link rel="stylesheet" href="rental-thumbnails.css?v=10fda8e3c9bd">
 <script src="searchable-address.js"></script>
 <link rel="stylesheet" href="searchable-address.css">
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-cover-category="lands">
 
 <header class="site-header">
   <div class="top-container">
@@ -263,6 +266,7 @@ function renderCardHTML(item){
   data-price="${escapeHtml(price)}"
   data-area="${escapeHtml(area)}">
 
+  ${rentalCoverHTML(item)}
   <div class="card-header">${escapeHtml(type)} – رقم ${escapeHtml(id)}</div>
 
   <div class="card-body">
@@ -315,6 +319,7 @@ async function buildCards(){
   listings.sort((a,b) => (parseInt(a.id)||0) - (parseInt(b.id)||0));
   addressFilterListings = listings;
   cards.innerHTML = listings.map(renderCardHTML).join("");
+  loadRentalCovers(listings);
   addAutoMapMarkers(listings);
   applyFilters();
   applyPreviewParam();
