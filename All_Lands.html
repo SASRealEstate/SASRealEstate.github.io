@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-LdNlYEj56c4YpyiUkcKWaHlQK2D+M0o3ecaeVdhhncQ=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-axrYRwo5PSgZTbBT05R9vWbz+JLeRfw9ghn3dOOBph8=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-LdNlYEj56c4YpyiUkcKWaHlQK2D+M0o3ecaeVdhhncQ=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' 'sha256-z0TIQfHKc3zB+troz9j++bOX8JgxB3dVCRphdVNQxbQ=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex, nofollow">
@@ -56,15 +56,25 @@ try{
 <h2 class="page-title">قائمة الأراضي للبيع</h2>
 <p class="page-subtitle">تصفح كل الأراضي المتاحة للبيع وفلترها حسب احتياجك</p>
 
-<div class="filters-panel">
+<div class="filter-field offer-number-search">
+      <label for="filterOfferNumber">رقم العرض</label>
+      <input id="filterOfferNumber" type="text" inputmode="numeric" maxlength="30" placeholder="مثال: 10">
+    </div>
+
+<button type="button" id="filtersToggleBtn" class="filters-toggle-btn" aria-expanded="false" aria-controls="filtersPanel">
+  <i class="fa-solid fa-filter" aria-hidden="true"></i> <span>فلاتر</span> <i class="fa-solid fa-chevron-down" id="filtersToggleChevron" aria-hidden="true"></i>
+</button>
+
+<div class="filters-panel" id="filtersPanel">
   <div class="filters-wrapper">
+
     <div class="filter-field">
       <label for="filterCity">المدينة</label>
-      <input id="filterCity" type="text" maxlength="200" placeholder="ابحث عن المدينة">
+      <input id="filterCity" data-search-all="الكل" type="text" maxlength="200" placeholder="ابحث عن المدينة">
     </div>
     <div class="filter-field">
       <label for="filterNeighborhood">الحي</label>
-      <input id="filterNeighborhood" type="text" maxlength="200" placeholder="ابحث عن الحي">
+      <input id="filterNeighborhood" data-search-all="الكل" type="text" maxlength="200" placeholder="ابحث عن الحي">
     </div>
 
     <div class="filter-field">
@@ -193,6 +203,12 @@ async function getListings(){
   }
 }
 
+document.getElementById("filtersToggleBtn").addEventListener("click", function(){
+  const open = document.getElementById("filtersPanel").classList.toggle("filters-open");
+  this.setAttribute("aria-expanded", String(open));
+  document.getElementById("filtersToggleChevron").className = open ? "fa-solid fa-chevron-up" : "fa-solid fa-chevron-down";
+});
+
 let addressFilterListings = [];
 function cityMatches(value, query){
   return addressSearchKey(value).includes(addressSearchKey(query));
@@ -234,6 +250,7 @@ function renderCardHTML(item){
 
   return `
 <div class="card"
+  data-offer-number="${escapeHtml(id)}"
   data-id="${escapeHtml(id)}"
   data-city="${escapeHtml(item.city || "")}"
   data-neighborhood="${escapeHtml(item.neighborhood || "")}"
@@ -352,7 +369,7 @@ function syncMapMarkersWithFilters(){
 }
 
 function resetFilters(){
-  ["filterCity","filterNeighborhood","filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"].forEach(id=>{
+  ["filterOfferNumber","filterCity","filterNeighborhood","filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"].forEach(id=>{
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
@@ -360,6 +377,10 @@ function resetFilters(){
 }
 
 function applyFilters(){
+  const normalizeOfferNumber = value => String(value || "").trim()
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632))
+    .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776));
+  const offerNumber = normalizeOfferNumber(document.getElementById("filterOfferNumber").value);
   const city = document.getElementById("filterCity").value;
   const neighborhood = document.getElementById("filterNeighborhood").value;
   const type = document.getElementById("filterType")?.value || "";
@@ -369,7 +390,7 @@ function applyFilters(){
   const maxArea = parseInt(document.getElementById("maxAreaInput")?.value || 9999999999);
 
   document.querySelectorAll(".card").forEach(card=>{
-    let show = true;
+    let show = !offerNumber || normalizeOfferNumber(card.dataset.offerNumber) === offerNumber;
     const cardType = card.dataset.type;
     const cardPrice = parseInt((card.dataset.price || "0").replace(/[^0-9]/g,"")) || 0;
     const cardArea = parseInt((card.dataset.area || "0").replace(/[^0-9]/g,"")) || 0;
@@ -386,7 +407,7 @@ function applyFilters(){
   syncMapMarkersWithFilters();
 }
 
-["filterCity","filterNeighborhood","filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"]
+["filterOfferNumber","filterCity","filterNeighborhood","filterType","minPriceInput","maxPriceInput","minAreaInput","maxAreaInput"]
   .forEach(id => {
     document.getElementById(id)?.addEventListener("change", applyFilters);
     document.getElementById(id)?.addEventListener("input", applyFilters);

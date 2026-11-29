@@ -15,6 +15,20 @@ window.makeAddressSearch = function(input, getNames){
   list.setAttribute("role", "listbox");
   list.hidden = true;
   wrap.appendChild(list);
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "address-search-toggle";
+  toggle.tabIndex = -1;
+  toggle.setAttribute("aria-label", "عرض الخيارات");
+  toggle.setAttribute("aria-controls", list.id);
+  toggle.addEventListener("mousedown", e => e.preventDefault());
+  toggle.addEventListener("click", () => {
+    const wasOpen = !list.hidden;
+    input.focus();
+    if (wasOpen) close();
+    else show();
+  });
+  wrap.appendChild(toggle);
   input.setAttribute("role", "combobox");
   input.setAttribute("aria-autocomplete", "list");
   input.setAttribute("aria-controls", list.id);
@@ -35,19 +49,23 @@ window.makeAddressSearch = function(input, getNames){
   function show(){
     const query = addressSearchKey(input.value);
     const names = [...new Set(getNames())].filter(n => addressSearchKey(n).includes(query)).slice(0,60);
+    const choices = names.map(name => ({label:name, value:name}));
+    const allLabel = input.getAttribute("data-search-all");
+    if (allLabel) choices.unshift({label:allLabel, value:""});
     active = -1;
     input.removeAttribute("aria-activedescendant");
-    list.replaceChildren(...names.map((name, i) => {
+    list.replaceChildren(...choices.map((choice, i) => {
       const row = document.createElement("div");
       row.id = list.id + "-" + i;
       row.setAttribute("role", "option");
-      row.textContent = name;
+      row.textContent = choice.label;
+      row.dataset.value = choice.value;
       row.addEventListener("mousedown", e => e.preventDefault());
-      row.addEventListener("click", () => choose(name));
+      row.addEventListener("click", () => choose(choice.value));
       return row;
     }));
-    list.hidden = !names.length;
-    input.setAttribute("aria-expanded", String(!!names.length));
+    list.hidden = !choices.length;
+    input.setAttribute("aria-expanded", String(!!choices.length));
   }
   input.addEventListener("focus", show);
   input.addEventListener("input", show);
@@ -55,7 +73,7 @@ window.makeAddressSearch = function(input, getNames){
   input.addEventListener("keydown", e => {
     if (e.key === "Escape") return close();
     if (e.key === "Enter" && !list.hidden && active >= 0){
-      e.preventDefault(); choose(list.children[active].textContent); return;
+      e.preventDefault(); choose(list.children[active].dataset.value); return;
     }
     if (!["ArrowDown", "ArrowUp"].includes(e.key)) return;
     e.preventDefault();

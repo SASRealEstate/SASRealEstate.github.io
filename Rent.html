@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-S0va7tusBe+/IGXCZHsgLqla8HgMqvrXDTfMV4NVaOY=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-WncMZvt5Db/was6c1qDeYQUHwiQq3vEEwv6Kyis7ifo=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-+hWEtE9WUhpqH6sVX2FrjOjWKr/K5TQZHQw7AmPGI8Y=' 'sha256-2gl5EqIFDgITHDFce61MVk7LcT0CF/gIRl2KQE3Lsuc=' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-5SXWukCkr6+JLF/pY4VRgavWiSwxMWnnoAxnhaIQpOg=' 'sha256-Q1/FKLXZFQeLEqYnCRllMcfrQ55ME02PqSi+yan4OXY=' 'sha256-RCIlVEberTCT3c3M+iCE62EL37VyLQy2vAmrBc0lJ/g=' 'sha256-S0va7tusBe+/IGXCZHsgLqla8HgMqvrXDTfMV4NVaOY=' 'sha256-SSxC5fO1F3X7iabITMKLnAfJvo3EwYuMfsIGiIjoi84=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-a4LnnHt86Gyqyx6Xsrh0Snf/90juzggwMTk7lJFcmJw=' 'sha256-ctkN7v1RJNqjAYmduBCCjh0DY2QSptE/nDFD78J1HlE=' 'sha256-dvKCoiaRiC46ttMZeWgDPWQPbN1DMhgiQEoUWeS890g=' 'sha256-tIjcK7GKYMZsdnSYHHsNNcWFnheajGYohFtj4VdXn/g=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link rel="icon" href="Logo.png" type="image/png">
@@ -93,12 +93,18 @@
 
 </div>
 
+<div class="filter-field offer-number-search">
+      <label for="filterOfferNumber" data-i18n="offerNumberFilter">رقم العرض</label>
+      <input id="filterOfferNumber" type="text" inputmode="numeric" maxlength="30" placeholder="مثال: 10">
+    </div>
+
 <button type="button" id="filtersToggleBtn" class="filters-toggle-btn">
   <i class="fa-solid fa-filter"></i> <span data-i18n="filtersToggle">فلاتر</span> <i class="fa-solid fa-chevron-down" id="filtersToggleChevron"></i>
 </button>
 
 <div class="filters-panel" id="filtersPanel">
   <div class="filters-wrapper">
+
 
     <div class="filter-field">
       <label for="filterTenantType" data-i18n="tenantFilter">الفئة</label>
@@ -112,12 +118,12 @@
 
     <div class="filter-field">
       <label for="filterCity" data-i18n="cityFilter">المدينة</label>
-      <input id="filterCity" type="text" maxlength="200" placeholder="ابحث عن المدينة">
+      <input id="filterCity" data-search-all="الكل" type="text" maxlength="200" placeholder="ابحث عن المدينة">
     </div>
 
     <div class="filter-field">
       <label for="filterNeighborhood" data-i18n="neighborhoodFilter">الحي</label>
-      <input id="filterNeighborhood" type="text" maxlength="200" placeholder="ابحث عن الحي">
+      <input id="filterNeighborhood" data-search-all="الكل" type="text" maxlength="200" placeholder="ابحث عن الحي">
     </div>
 
     <div class="filter-field">
@@ -292,6 +298,7 @@ const TRANSLATIONS = {
   pageTitle:{ar:"قائمة الشقق للإيجار", en:"Apartments for Rent"},
   pageSubtitle:{ar:"تصفح كل الشقق المتاحة للإيجار وفلترها حسب احتياجك", en:"Browse all available rental apartments and filter by your needs"},
   notice1:{ar:"📌 ملاحظة: الأسعار والمعلومات يتم تحديثها بشكل دوري - للتأكد من توفر العقار يرجى التواصل معنا على واتساب الرقم اعلى الصفحه.", en:"📌 Note: Prices and details are updated periodically - to confirm availability please contact us via WhatsApp using the number at the top of the page."},
+  offerNumberFilter:{ar:"رقم العرض", en:"Offer number"},
   cityFilter:{ar:"المدينة", en:"City"},
   neighborhoodFilter:{ar:"الحي", en:"Neighborhood"},
   addressCredits:{ar:"بيانات العناوين", en:"Address data"},
@@ -701,6 +708,7 @@ function renderCardHTML(item){
 
     return `
 <div class="card"
+  data-offer-number="${escapeHtml(id)}"
   data-id="${escapeHtml(listingKey(item))}"
   data-tenant-type="${escapeHtml(tenantType)}"
   data-city="${escapeHtml(city)}"
@@ -1031,6 +1039,10 @@ ${t('lblPhotos')}: ${photoLink}`;
 
 window.addEventListener("load",buildCards);
 function applyCardFilters(){
+  const normalizeOfferNumber = value => String(value || "").trim()
+    .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - 1632))
+    .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - 1776));
+  const offerNumber = normalizeOfferNumber(document.getElementById("filterOfferNumber").value);
   const tenantType = document.getElementById("filterTenantType").value;
   const city = document.getElementById("filterCity").value;
   const neighborhood = document.getElementById("filterNeighborhood").value;
@@ -1049,7 +1061,7 @@ function applyCardFilters(){
   ).map(cb => cb.value);
 
   document.querySelectorAll(".card").forEach(card=>{
-    let show = true;
+    let show = !offerNumber || normalizeOfferNumber(card.dataset.offerNumber) === offerNumber;
 
     const cardFurnished = card.dataset.furnished;
     const cardElevator  = card.dataset.elevator;
@@ -1082,7 +1094,7 @@ function applyCardFilters(){
 }
 
 function resetFilters(){
-  ["filterTenantType","filterCity","filterNeighborhood","filterFurnished","filterElevator","filterEntrance","filterAge","filterRentType","filterRooms"].forEach(id=>{
+  ["filterOfferNumber","filterTenantType","filterCity","filterNeighborhood","filterFurnished","filterElevator","filterEntrance","filterAge","filterRentType","filterRooms"].forEach(id=>{
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
@@ -1096,6 +1108,7 @@ function resetFilters(){
 
 /* ربط الفلاتر */
 [
+  "filterOfferNumber",
   "filterTenantType",
   "filterCity",
   "filterNeighborhood",

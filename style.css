@@ -221,6 +221,21 @@ select:focus, input:focus{
 
 /* ===== Filters panel ===== */
 
+.offer-number-search{
+  box-sizing:border-box;
+  max-width:560px;
+  margin:0 auto 18px;
+  padding:16px 20px;
+  background:var(--card-bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+.offer-number-search input{width:100%;min-width:0;box-sizing:border-box}
+.offer-number-search small{color:var(--muted);font-weight:400}
+@media(max-width:600px){
+  .offer-number-search{margin-inline:14px;max-width:none;padding:14px 16px}
+}
+
 .filters-toggle-btn{ display:none; }
 
 .filters-panel{
@@ -763,6 +778,7 @@ html.embed-preview,
 .embed-preview .site-header,
 .embed-preview .toolbar-row,
 .embed-preview .notices-wrap,
+.embed-preview .offer-number-search,
 .embed-preview .filters-panel,
 .embed-preview .filters-toggle-btn,
 .embed-preview .page-title,
