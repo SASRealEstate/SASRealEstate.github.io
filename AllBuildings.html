@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-Qd6Lr5GMT+id0Mu4RUDWyFkvfueOpdSTVj9uh116dD4=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' 'sha256-xdNenBXfWNupT3CwA74YkkHoQiyTfw/V9Wai/IxaEmM=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-hashes' 'sha256-4H3uFPHzKNGHWFFIY8TrRgSTkkz6wcsjmS6rcuZBReA=' 'sha256-Qd6Lr5GMT+id0Mu4RUDWyFkvfueOpdSTVj9uh116dD4=' 'sha256-Wmq1BXg3QLO1rJ+vEJJI5BXVwpVn82MrmBbq1UCV85E=' 'sha256-XhHALSQxrtuDWD4kMQXjdbWQ6BmjxTx0/3GY2VRLL8M=' 'sha256-bV+CzUrWm4B4LdOAuP8s81ArLaTiwsKvBiYSaQcl6gY=' https://www.gstatic.com https://unpkg.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://www.gstatic.com https://unpkg.com https://script.google.com https://*.googleusercontent.com; frame-src https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta name="robots" content="noindex, nofollow">
@@ -143,6 +143,8 @@ try{
 <div id="BuildingsMap" style="height: 500px; width: 100%; max-width: 1400px; margin: 0 auto 30px; border-radius: 10px;"></div>
 <!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="map-tools.js"></script>
+<link rel="stylesheet" href="map-tools.css">
 
 <script>
   var BuildingsMap = L.map('BuildingsMap').setView([18.275406366370408, 42.59176906998552], 13);
@@ -152,8 +154,9 @@ try{
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors'
   }).addTo(BuildingsMap);
 
-  L.marker([18.275406366370408, 42.59176906998552]).addTo(BuildingsMap)
+  var officeMarker = SASMapTools.addOfficeMarker(BuildingsMap)
     .bindPopup('<a href="https://maps.app.goo.gl/2NUqCqLExX86fFG87" target="_blank" rel="noopener noreferrer">📍 موقع المكتب </a>');
+  var locationControl = SASMapTools.addMyLocation(BuildingsMap);
 
 
 

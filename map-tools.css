@@ -1,0 +1,7 @@
+.sas-office-marker{background:none;border:none;filter:drop-shadow(0 3px 3px #0005)}
+.sas-office-marker:focus-visible{outline:3px solid var(--gold,#b8922e);outline-offset:4px;border-radius:20px}
+.sas-location-button{display:block;min-height:44px;min-width:44px;padding:8px 13px;border:1px solid var(--line,#ccc);border-radius:5px;background:var(--card-bg,#fff);color:var(--ink,#222);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 5px #0004}
+.sas-location-button:focus-visible{outline:3px solid var(--gold,#b8922e);outline-offset:2px}
+.sas-location-button:disabled{cursor:wait;opacity:.75}
+.sas-location-status{max-width:210px;padding:8px 10px;margin-top:6px;border-radius:5px;background:var(--card-bg,#fff);color:var(--ink,#222);font-family:inherit;font-size:12px;line-height:1.6;box-shadow:0 1px 5px #0003;direction:inherit}
+.sas-location-status:empty{display:none}
