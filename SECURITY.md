@@ -107,3 +107,8 @@ Deployment: upload the changed HTML and new `rental-thumbnail-*.js` / `rental-th
 Validation: 39 allow/deny tests passed against the official local Firestore emulator. Additional mocked service tests exercised manual image/video-still selection, archived offers, worker exclusion, private proposals, approved publication, upload payloads and atomic folder/cover writes. A 205-offer synthetic dashboard fixture verified the status filters, no automatic generation, and clearing review data on logout. Real Drive media and production Apps Script/browser rendering remain unverified.
 
 References: https://developers.google.com/apps-script/reference/drive/file#getThumbnail()
+
+
+### Gallery correction — 29 November 2026
+
+The manual gallery now lists all image files through metadata paging and automatically loads every page. A missing, invalid or oversized Drive thumbnail never removes the image from this list. Visible previews load through an administrator-authenticated action with two concurrent requests, falling back to the original JPEG/PNG/WebP (up to 20 MiB) when Drive has no usable thumbnail. Original images are compressed in the browser before cover submission. Unpreviewable formats remain listed with a link to the original Drive file and the screenshot-upload alternative. Videos are excluded; users upload their own screenshots. No new Firestore permissions are needed for this correction, but the updated complete Apps Script must be redeployed with the frontend.

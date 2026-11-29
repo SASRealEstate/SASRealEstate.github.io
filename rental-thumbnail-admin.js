@@ -90,7 +90,7 @@
     }
     if (!grid.children.length) grid.textContent = "لا توجد عروض مطابقة.";
   }
-  function closeModal(){ if (modal) modal.remove(); modal = null; }
+  function closeModal(){ if (modal) { modal.release?.(); modal.remove(); } modal = null; }
   async function choose(item){
     closeModal();
     const uid = user(), version = epoch;
@@ -104,34 +104,79 @@
     const dismiss = () => { closeModal(); previousFocus?.focus(); };
     const close = button("إغلاق", dismiss); header.append(title, close);
     const hint = document.createElement("p");
-    hint.textContent = "اختر صورة أو لقطة فيديو من المجلد، أو ارفع صورة غلاف منفصلة. ثم اعتمدها لتظهر للزبائن.";
+    hint.textContent = "اختر أي صورة من المجلد، أو ارفع لقطة شاشة من جهازك. جميع الصور تظهر هنا؛ الفيديوهات لا تُعرض كأغلفة.";
     const uploadLabel = document.createElement("label"); uploadLabel.textContent = "رفع غلاف من الجهاز ";
     const upload = document.createElement("input"); upload.type = "file"; upload.accept = "image/jpeg,image/png,image/webp";
     uploadLabel.appendChild(upload);
     const progress = document.createElement("p"); progress.setAttribute("role", "status");
     const gallery = document.createElement("div"); gallery.className = "thumbnail-candidates";
-    let offset = 0, busy = false;
-    const more = button("تحميل صور المجلد", async () => {
-      if (busy) return;
-      busy = true; progress.textContent = "جارٍ قراءة الصور ولقطات الفيديو...";
-      try {
-        const data = await call("thumbnailCandidates", item.docId, {offset});
-        guard(uid, version); if (modal !== overlay) return;
-        for (const candidate of data.candidates){
-          const pick = button("", async () => {
-            await call("thumbnailSave", item.docId, {sourceFileId:candidate.id});
-            dismiss(); render(); message("تم حفظ المقترح. اضغط اعتماد لإظهاره للزبائن.");
+    let offset = 0, busy = false, previewing = 0;
+    const waiting = [];
+    const observer = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){ observer.unobserve(entry.target); waiting.push(entry.target.loadPreview); pump(); }
+      });
+    }, {root:panel, rootMargin:"150px"}) : null;
+    overlay.release = () => { observer?.disconnect(); waiting.length = 0; };
+    async function pump(){
+      while (previewing < 2 && waiting.length && modal === overlay){
+        const job = waiting.shift(); previewing++;
+        job().finally(() => { previewing--; pump(); });
+      }
+    }
+    function addCandidate(candidate){
+      const card = document.createElement("div"); card.className = "thumbnail-candidate";
+      let coverImage = "";
+      const pick = button("جارٍ تحميل المعاينة...", async () => {
+        await call("thumbnailSave", item.docId, {sourceFileId:candidate.id, image:coverImage});
+        dismiss(); render(); message("تم حفظ الصورة. اضغط اعتماد لإظهارها للزبائن.");
+      }, true);
+      const name = document.createElement("span"); name.textContent = candidate.name;
+      const original = document.createElement("a");
+      original.href = "https://drive.google.com/file/d/" + encodeURIComponent(candidate.id) + "/view";
+      original.target = "_blank"; original.rel = "noopener noreferrer"; original.textContent = "فتح الصورة في Drive";
+      card.append(pick, name, original); gallery.appendChild(card);
+      pick.loadPreview = async () => {
+        try {
+          const result = await call("thumbnailPreview", item.docId, {sourceFileId:candidate.id});
+          guard(uid, version); if (modal !== overlay) return;
+          try {
+            coverImage = await window.prepareRentalCoverData(result.image);
+          } catch (decodeError) {
+            const original = await call("thumbnailPreview", item.docId, {sourceFileId:candidate.id, original:true});
+            guard(uid, version); if (modal !== overlay) return;
+            coverImage = await window.prepareRentalCoverData(original.image);
+          }
+          if (modal !== overlay) return;
+          const image = document.createElement("img"); image.alt = candidate.name;
+          await new Promise((resolve, reject) => {
+            image.onload = resolve;
+            image.onerror = () => reject(new Error("تعذر عرض المعاينة."));
+            image.src = coverImage;
           });
-          pick.className = "thumbnail-candidate";
-          const image = document.createElement("img"); image.src = model.image(candidate.image); image.alt = candidate.name; image.loading = "lazy";
-          const name = document.createElement("span"); name.textContent = candidate.name + (candidate.kind === "video-frame" ? " — لقطة فيديو" : "");
-          pick.append(image, name); gallery.appendChild(pick);
+          if (modal !== overlay) return;
+          pick.replaceChildren(image); pick.disabled = false;
+        } catch (error) {
+          if (modal === overlay) pick.textContent = "تعذرت المعاينة. افتح الصورة في Drive أو ارفع لقطة الشاشة.";
         }
-        offset = data.nextOffset;
-        more.hidden = offset === null;
-        more.textContent = "تحميل المزيد";
-        progress.textContent = data.unavailable ? "بعض الملفات ليس لها معاينة جاهزة في Drive. جرّب لاحقًا أو ارفع غلافًا منفصلًا." : "";
-        if (!gallery.children.length && offset === null) progress.textContent = "لا توجد صور أو لقطات جاهزة. ارفع غلافًا من الجهاز أو جرّب بعد تجهيز Drive للفيديو.";
+      };
+      if (observer) observer.observe(pick);
+      else { waiting.push(pick.loadPreview); pump(); }
+    }
+    const more = button("عرض جميع صور المجلد", async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        do {
+          progress.textContent = "جارٍ عرض جميع الصور... " + gallery.children.length;
+          const data = await call("thumbnailCandidates", item.docId, {offset});
+          guard(uid, version); if (modal !== overlay) return;
+          data.candidates.forEach(addCandidate);
+          offset = data.nextOffset;
+        } while (offset !== null);
+        more.hidden = true;
+        progress.textContent = gallery.children.length ? "عدد الصور: " + gallery.children.length
+          : "لا توجد ملفات صور مباشرة في هذا المجلد. للفيديو، التقط لقطة شاشة وارفعها من جهازك.";
       } finally { busy = false; }
     });
     upload.addEventListener("change", async () => {
@@ -205,8 +250,8 @@
 
 // Reused both during normal uploads and in the review screen. Output is a compact actual photograph.
 window.prepareRentalCover = async function(file){
-  if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
-    throw new Error("اختر صورة JPG أو PNG أو WebP بحجم لا يتجاوز 8 ميجا.");
+  if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 20 * 1024 * 1024) {
+    throw new Error("اختر صورة JPG أو PNG أو WebP بحجم لا يتجاوز 20 ميجا.");
   }
   const url = URL.createObjectURL(file);
   try {
@@ -224,4 +269,13 @@ window.prepareRentalCover = async function(file){
     }
     throw new Error("الصورة كبيرة جدًا، اختر لقطة أخرى.");
   } finally { URL.revokeObjectURL(url); }
+};
+
+
+// Validate by actually decoding the photograph, not just checking its data-URL prefix.
+window.prepareRentalCoverData = async function(value){
+  const match = String(value || "").match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+={0,2})$/);
+  if (!match || match[2].length > 28 * 1024 * 1024) throw new Error("بيانات معاينة غير صالحة.");
+  const bytes = Uint8Array.from(atob(match[2]), c => c.charCodeAt(0));
+  return window.prepareRentalCover(new Blob([bytes], {type:match[1]}));
 };

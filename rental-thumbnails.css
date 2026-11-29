@@ -24,3 +24,6 @@
 .thumbnail-upload-choice label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .thumbnail-upload-choice input[type=radio]{width:auto;min-width:0}
 .embed-preview .rental-cover{display:none}
+
+.thumbnail-candidate>button{display:block;width:100%;min-height:100px;background:transparent;color:inherit}
+.thumbnail-candidate>a{display:block;padding:8px;font-size:.8rem}
