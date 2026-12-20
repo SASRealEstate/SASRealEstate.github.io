@@ -394,6 +394,7 @@ button{ cursor:pointer; border:none; }
       <a class="btn-header" id="viewPageLink" href="Rent.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-eye"></i> عرض الصفحة</a>
       <a class="btn-header" id="requestOfferLink" href="RequestOffer.html" target="_blank" rel="noopener noreferrer" style="display:none;"><i class="fa-solid fa-magnifying-glass-dollar"></i> نموذج طلب عقار/أرض</a>
       <a class="btn-header" id="floorplan3dLink" href="experimental/floorplan3d/editor/" target="_blank" rel="noopener noreferrer" style="display:none;"><i class="fa-solid fa-cube"></i> محرر الشقة ثلاثية الأبعاد</a>
+      <button class="btn-header" id="exportOfficeDataButton" style="display:none;" onclick="exportOfficeData()">تصدير جميع البيانات</button>
       <button class="btn-header" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
     </div>
   </header>
@@ -1311,6 +1312,7 @@ async function detectUserRole(user){
 }
 
 function applyRoleUI(){
+  document.getElementById('exportOfficeDataButton').style.display = userRole === 'admin' ? 'inline-flex' : 'none';
   const isBroker = userRole === "broker";
 
   document.getElementById("modeTabs").style.display = isBroker ? "none" : "flex";
@@ -4052,5 +4054,6 @@ async function sendRequestToBanks(docId, d){
 </script>
 
 <script src="rental-thumbnail-admin.js?v=d6e8df0e9d73"></script>
+<script src="office-data-export.js?v=1"></script>
 </body>
 </html>
