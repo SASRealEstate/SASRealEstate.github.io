@@ -69,5 +69,15 @@ window.SASMapTools = (function(){
     control.refresh = refresh;
     return control;
   }
-  return {addOfficeMarker,addMyLocation};
+  function addSatelliteSwitch(map){
+    const street=Object.values(map._layers).find(layer=>layer instanceof L.TileLayer && map.hasLayer(layer));
+    if(!street)return;
+    const satellite=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{
+      maxZoom:19,attribution:'Imagery &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community'
+    });
+    const english=document.documentElement.lang==='en';
+    return L.control.layers(english?{'Street map':street,'Satellite imagery':satellite}:{'خريطة عادية':street,'صور الأقمار الصناعية':satellite},null,
+      {position:'topright',collapsed:false}).addTo(map);
+  }
+  return {addOfficeMarker,addMyLocation,addSatelliteSwitch};
 })();
