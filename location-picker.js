@@ -82,7 +82,7 @@
     const center=existing||{lat:settings.mapLat??24.7136,lng:settings.mapLng??46.6753};
     if(!map){
       map=L.map(dialog.querySelector('.location-picker-map')).setView([center.lat,center.lng],existing?16:(settings.mapZoom||11));
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin',attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
       map.on('click',e=>place(e.latlng.lat,e.latlng.lng));
     } else {map.setView([center.lat,center.lng],existing?16:(settings.mapZoom||11));}
     if(marker){map.removeLayer(marker);marker=null;}
