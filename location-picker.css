@@ -1,0 +1,9 @@
+.location-pick-button,.location-picker-actions button{border:1px solid var(--line,#ddd);border-radius:10px;padding:10px 16px;min-height:44px;background:var(--card-bg,#fff);color:var(--ink,#203530);cursor:pointer;font:inherit;margin-top:8px}
+.location-picker-dialog{width:min(820px,94vw);max-height:92vh;overflow:auto;border:1px solid var(--line,#ddd);border-radius:18px;background:var(--card-bg,#fff);color:var(--ink,#203530);padding:20px;direction:rtl}
+.location-picker-dialog::backdrop{background:#0008}
+.location-picker-content h2{margin:0 0 8px}
+.location-picker-map{height:clamp(240px,48vh,480px);border-radius:12px;overflow:hidden;direction:ltr}
+.location-picker-actions{display:flex;flex-wrap:wrap;gap:8px}
+.location-picker-actions [data-action="confirm"]{background:var(--olive,#25635b);color:white}
+.location-picker-actions button:disabled{opacity:.5;cursor:default}
+.location-picker-status{font-size:.85rem}
