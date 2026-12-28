@@ -1,6 +1,29 @@
 (() => {
   'use strict';
   let selected=null, map=null, marker=null, dialog=null, input=null, pending=null, opener=null;
+  let referenceLayer=null, referenceVersion=0;
+  const redPin=()=>L.divIcon({className:'listing-new-pin',iconSize:[30,42],iconAnchor:[15,42],
+    html:'<svg width="30" height="42" viewBox="0 0 30 42" aria-hidden="true"><path d="M15 1C7 1 1 7 1 15c0 10 14 26 14 26s14-16 14-26C29 7 23 1 15 1Z" fill="#d93025" stroke="#9d211a" stroke-width="1.5"/><circle cx="15" cy="15" r="5.5" fill="white"/></svg>'});
+  async function loadReferences(){
+    const version=++referenceVersion;
+    if(!referenceLayer)referenceLayer=L.layerGroup().addTo(map);
+    referenceLayer.clearLayers();
+    const collection=typeof currentCategory==='undefined'?'listings':currentCategory==='rent'?'listings':currentCategory;
+    const editing=typeof editingDocId==='undefined'?null:editingDocId;
+    try{
+      if(!window.db)return;
+      const snapshot=await window.db.collection(collection).get();
+      if(version!==referenceVersion||!dialog?.open)return;
+      snapshot.docs.forEach(doc=>{
+        const d=doc.data();
+        if(doc.id===editing||d.status==='مؤرشف'||(d.status&&d.status!=='نشط'))return;
+        if(typeof d.lat!=='number'||typeof d.lng!=='number'||!valid(d.lat,d.lng))return;
+        const label=document.createElement('span');label.textContent='عرض '+String(d.id||doc.id);
+        L.circleMarker([d.lat,d.lng],{radius:7,color:'#fff',weight:2,fillColor:'#2563eb',fillOpacity:.9,bubblingMouseEvents:false})
+          .bindTooltip(label,{permanent:true,direction:'top',offset:[0,-5]}).addTo(referenceLayer);
+      });
+    }catch(_){ /* Selecting a new point remains available if references cannot load. */ }
+  }
   const valid=(lat,lng)=>Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180;
   const link=(lat,lng)=>'https://maps.google.com/?q='+lat.toFixed(7)+','+lng.toFixed(7);
   function parse(url){
@@ -57,14 +80,14 @@
         if(valid(lat,lng)){map.setView([lat,lng],16);place(lat,lng);}
       },()=>{status.textContent='تعذر تحديد موقعك. يمكنك اختيار الموقع على الخريطة.';},{timeout:12000});
     };
-    dialog.addEventListener('close',()=>{pending=null;opener?.focus();});
+    dialog.addEventListener('close',()=>{referenceVersion++;pending=null;opener?.focus();});
   }
   function place(lat,lng){
     if(!valid(lat,lng))return;
     pending={lat,lng};
     if(marker)marker.setLatLng([lat,lng]);
     else {
-      marker=L.marker([lat,lng],{draggable:true}).addTo(map);
+      marker=L.marker([lat,lng],{draggable:true,icon:redPin(),zIndexOffset:1000}).addTo(map);
       marker.on('dragend',()=>{const p=marker.getLatLng();place(p.lat,p.lng);});
     }
     dialog.querySelector('.location-picker-status').textContent='تم تحديد الموقع. اضغط تأكيد الموقع لاعتماد الدبوس.';
@@ -91,6 +114,7 @@
     } else {map.setView([center.lat,center.lng],existing?16:(settings.mapZoom||11));}
     if(marker){map.removeLayer(marker);marker=null;}
     if(existing)place(existing.lat,existing.lng);
+    loadReferences();
     requestAnimationFrame(()=>map.invalidateSize());
   }
   window.ListingLocationPicker={attach,clear,restore,coordinatesFor};
