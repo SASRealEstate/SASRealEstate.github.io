@@ -850,3 +850,7 @@ html.embed-preview,
   font-size:.8rem;
   font-weight:700;
 }
+
+.land-offer-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px auto 22px;padding:0 16px;}
+.land-offer-tabs button{font:inherit;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--olive-dark);border-radius:999px;padding:10px 24px;cursor:pointer;}
+.land-offer-tabs button[aria-pressed="true"]{background:var(--olive);color:#fff;border-color:var(--olive);}
