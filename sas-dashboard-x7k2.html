@@ -430,7 +430,8 @@ button{ cursor:pointer; border:none; }
       <div id="listingEditorContent">
 
       <div class="panel">
-        <h2><i class="fa-solid fa-plus"></i> <span id="formTitle">إضافة عرض جديد</span></h2>
+        <details open id="listingFormDetails">
+<summary style="cursor:pointer;"><h2 style="display:inline;"><i class="fa-solid fa-plus"></i> <span id="formTitle">إضافة عرض جديد</span></h2> <small style="font-weight:400;">عرض / طي النموذج</small></summary>
 
         <form id="listingForm" onsubmit="return saveListing(event)">
           <div class="form-grid" id="formFields"></div>
@@ -449,6 +450,7 @@ button{ cursor:pointer; border:none; }
 
           <div id="formStatus" class="status-msg"></div>
         </form>
+</details>
       </div>
 
       <div class="panel">

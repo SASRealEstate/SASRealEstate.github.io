@@ -77,3 +77,10 @@ renderListingsTable = function(docs){
   }));
   return renderPropertyPriceTable(displayDocs);
 };
+
+const editListingWithPriceFields = editListing;
+editListing = function(){
+  const details = document.getElementById("listingFormDetails");
+  if (details) details.open = true;
+  return editListingWithPriceFields.apply(this, arguments);
+};
