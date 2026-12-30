@@ -95,9 +95,8 @@ function renderCardHTML(item){
 المساحة: ${area}
 مواصفات العقار: ${specs}
 الواجهات: ${facades}
-السوم: ${asking}
-السعر: ${price} ريال
-${rentPrice ? "سعر الإيجار: " + rentPrice + " ريال\n" : ""}سعر المتر: ${pricePerMeter}
+${propertyPriceText(item)}
+سعر المتر: ${pricePerMeter}
 الملاحظات: ${notes}
 الموقع: ${location}
 الصور: ${photos}`;
@@ -118,12 +117,8 @@ ${rentPrice ? "سعر الإيجار: " + rentPrice + " ريال\n" : ""}سعر 
 
   <div class="card-body">
 
-    <div class="price-row">
-      <span class="price">${price ? Number(price).toLocaleString() : "-"} ريال</span>
-      ${pricePerMeter ? `<span class="monthly">(${Number(pricePerMeter).toLocaleString()} / م)</span>` : ``}
-    </div>
-    ${rentPrice ? `<div class="asking-line">سعر الإيجار: ${escapeHtml(rentPrice)} ريال</div>` : ``}
-    ${asking ? `<div class="asking-line">السوم: <strong>${askingNum.toLocaleString()} ريال</strong>${askingPerMeter ? ` <span class="monthly">(${askingPerMeter.toLocaleString()} / م)</span>` : ``}</div>` : ``}
+    ${propertyPriceHTML(item)}
+    ${pricePerMeter ? `<span class="monthly">${Number(pricePerMeter).toLocaleString()} / م</span>` : ``}
     ${offerType ? `<span class="rent-type-badge">${escapeHtml(offerType)}</span>` : ``}
 
     <div class="features">

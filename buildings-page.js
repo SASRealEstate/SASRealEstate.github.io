@@ -86,9 +86,8 @@ function renderCardHTML(item){
 مساحة الأرض: ${landArea}
 مسطح البناء: ${buildArea}
 الواجهات: ${facades}
-السوم: ${asking}
-السعر: ${price} ريال
-${rentPrice ? "سعر الإيجار: " + rentPrice + " ريال\n" : ""}ملاحظات: ${notes}
+${propertyPriceText(item)}
+ملاحظات: ${notes}
 الموقع: ${location}
 الصور: ${photos}`;
 
@@ -110,11 +109,7 @@ ${rentPrice ? "سعر الإيجار: " + rentPrice + " ريال\n" : ""}ملا�
   <div class="card-body">
 
     <span class="rent-type-badge">${escapeHtml(offerType || "بيع")}</span>
-    <div class="price-row">
-      <span class="price">${price ? Number(price).toLocaleString() : "-"} ريال</span>
-    </div>
-    ${rentPrice ? `<div class="asking-line">سعر الإيجار: ${escapeHtml(rentPrice)} ريال</div>` : ``}
-    ${asking ? `<span class="rent-type-badge">السوم: ${escapeHtml(asking)}</span>` : ``}
+    ${propertyPriceHTML(item)}
 
     <div class="features">
       <div><i class="fa-solid fa-layer-group"></i> الدور: ${escapeHtml(floor) || "-"}</div>
