@@ -6,7 +6,6 @@ const FINANCING_BASE_REQUIRED_IDS = [
 ];
 
 function showFinancingQuestionnaire(){
-  document.getElementById("r_paymentMethod").value = "بنك";
   document.getElementById("financingQuestionnaire").style.display = "block";
   FINANCING_BASE_REQUIRED_IDS.forEach(id => { document.getElementById(id).required = true; });
 }
@@ -341,13 +340,12 @@ document.getElementById("requestForm").addEventListener("submit", async function
   const data = {
     name: document.getElementById("r_name").value.trim(),
     phone: phone,
-    capacity: document.getElementById("r_capacity").value,
     type: document.getElementById("r_type").value,
     locations: locations,
     area: document.getElementById("r_area").value.trim(),
     budget: document.getElementById("r_budget").value.trim(),
     requestCategory: "تمويل",
-    paymentMethod: document.getElementById("r_paymentMethod").value,
+    paymentMethod: "بنك",
     notes: document.getElementById("r_notes").value.trim(),
     status: "جديد",
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
