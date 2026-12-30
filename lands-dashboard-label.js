@@ -56,3 +56,24 @@ resetForm = function(){
 document.addEventListener("change", event => {
   if (event.target.id === "f_offerType") syncPropertyPriceFields();
 });
+
+for (const category of [CATEGORIES.buildings, CATEGORIES.lands]){
+  const columns = category.listColumns;
+  const salePrice = columns.findIndex(col => col.key === "price");
+  if (salePrice >= 0){
+    columns[salePrice].label = "سعر البيع";
+    if (!columns.some(col => col.key === "rentPrice")){
+      columns.splice(salePrice + 1, 0, {key:"rentPrice", label:"سعر الإيجار", suffix:" ريال", defaultValue:"-"});
+    }
+    columns[salePrice].defaultValue = "-";
+  }
+}
+const renderPropertyPriceTable = renderListingsTable;
+renderListingsTable = function(docs){
+  if (!["buildings", "lands"].includes(currentCategory)) return renderPropertyPriceTable(docs);
+  const displayDocs = docs.map(doc => ({
+    id: doc.id,
+    data: () => ({...doc.data(), ...propertyPrices(doc.data())})
+  }));
+  return renderPropertyPriceTable(displayDocs);
+};
