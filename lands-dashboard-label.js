@@ -84,3 +84,21 @@ editListing = function(){
   if (details) details.open = true;
   return editListingWithPriceFields.apply(this, arguments);
 };
+
+const editOwnerWithDetails = editOwner;
+editOwner = function(){
+  document.getElementById("ownerFormDetails").open = true;
+  return editOwnerWithDetails.apply(this, arguments);
+};
+const editBrokerWithDetails = editBroker;
+editBroker = function(){
+  document.getElementById("brokerFormDetails").open = true;
+  return editBrokerWithDetails.apply(this, arguments);
+};
+
+const resetBrokerWithHiddenUid = resetBrokerForm;
+resetBrokerForm = function(){
+  const result = resetBrokerWithHiddenUid.apply(this, arguments);
+  document.getElementById("b_authUid").value = "";
+  return result;
+};

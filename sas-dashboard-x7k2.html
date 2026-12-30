@@ -496,7 +496,7 @@ button{ cursor:pointer; border:none; }
     <div id="ownersSection" style="display:none;">
 
       <div class="panel">
-        <h2><i class="fa-solid fa-user-plus"></i> <span id="ownerFormTitle">إضافة مالك جديد</span></h2>
+        <details id="ownerFormDetails"><summary style="cursor:pointer;"><h2 style="display:inline;"><i class="fa-solid fa-user-plus"></i> <span id="ownerFormTitle">إضافة مالك جديد</span></h2></summary>
 
         <form id="ownerForm" onsubmit="return saveOwner(event)">
           <div class="form-grid">
@@ -542,6 +542,7 @@ button{ cursor:pointer; border:none; }
 
           <div id="ownerFormStatus" class="status-msg"></div>
         </form>
+</details>
       </div>
 
       <div class="panel">
@@ -570,7 +571,7 @@ button{ cursor:pointer; border:none; }
     <div id="brokersSection" style="display:none;">
 
       <div class="panel">
-        <h2><i class="fa-solid fa-user-plus"></i> <span id="brokerFormTitle">إضافة وسيط جديد</span></h2>
+        <details id="brokerFormDetails"><summary style="cursor:pointer;"><h2 style="display:inline;"><i class="fa-solid fa-user-plus"></i> <span id="brokerFormTitle">إضافة وسيط جديد</span></h2></summary>
 
         <form id="brokerForm" onsubmit="return saveBroker(event)">
           <div class="form-grid">
@@ -588,15 +589,7 @@ button{ cursor:pointer; border:none; }
             </div>
           </div>
 
-          <div class="form-grid" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--line);">
-            <div class="field wide">
-              <label for="b_authUid">ربط حساب الدخول (UID)</label>
-              <input type="text" id="b_authUid" placeholder="الصق معرف المستخدم (UID) من Firebase Authentication بعد إنشاء حسابه" style="direction:ltr; text-align:left;">
-              <span style="font-size:.75rem; color:var(--muted); display:block; margin-top:4px;">
-                أنشئ حساب الوسيط من Firebase Console &rarr; Authentication &rarr; Users &rarr; Add user، ثم انسخ UID والصقه هنا. بدون هذا الربط لن يتمكن الوسيط من الدخول ورؤية عروضه.
-              </span>
-            </div>
-          </div>
+          <input type="hidden" id="b_authUid">
 
           <div style="margin-top:18px;">
             <label style="display:block; font-size:.85rem; font-weight:700; color:var(--olive-dark); margin-bottom:8px;">العقارات المرتبطة (تُحسب تلقائيًا من العروض)</label>
@@ -615,6 +608,7 @@ button{ cursor:pointer; border:none; }
 
           <div id="brokerFormStatus" class="status-msg"></div>
         </form>
+</details>
       </div>
 
       <div class="panel">
