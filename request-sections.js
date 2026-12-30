@@ -4,14 +4,19 @@
   const tabs = document.createElement("div");
   tabs.className = "tabs";
   tabs.setAttribute("aria-label", "أقسام طلبات العقار");
-  panel.querySelector("h2").after(tabs);
+  section.insertBefore(tabs, panel);
+  const addPanel = document.createElement("div");
+  addPanel.className = "panel";
+  section.insertBefore(addPanel, panel);
   const details = document.createElement("details");
   const summary = document.createElement("summary");
   summary.style.cursor = "pointer";
+  summary.style.fontWeight = "700";
+  summary.style.color = "var(--olive-dark)";
   details.appendChild(summary);
   const formArea = document.createElement("div");
   details.appendChild(formArea);
-  tabs.after(details);
+  addPanel.appendChild(details);
   let selected = "شراء";
   const kinds = [["شراء", "طلبات الشراء"], ["إيجار", "طلبات الإيجار"], ["تمويل", "طلبات التمويل"]];
 
@@ -42,6 +47,8 @@
       });
       tabs.appendChild(button);
     }
+    addPanel.hidden = selected === "تمويل";
+    addPanel.style.display = selected === "تمويل" ? "none" : "";
     details.hidden = selected === "تمويل";
     details.style.display = selected === "تمويل" ? "none" : "";
     details.open = false;
