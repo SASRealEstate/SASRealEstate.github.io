@@ -363,6 +363,10 @@ button{ cursor:pointer; border:none; }
 <link rel="stylesheet" href="location-picker.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <script src="location-picker.js" defer></script>
+<style>
+/* Keep the experimental editor available in the code while hiding its dashboard button. */
+#floorplan3dLink { display: none !important; }
+</style>
 </head>
 <body>
 
@@ -430,8 +434,8 @@ button{ cursor:pointer; border:none; }
       <div id="listingEditorContent">
 
       <div class="panel">
-        <details open id="listingFormDetails">
-<summary style="cursor:pointer;"><h2 style="display:inline;"><i class="fa-solid fa-plus"></i> <span id="formTitle">إضافة عرض جديد</span></h2> <small style="font-weight:400;">عرض / طي النموذج</small></summary>
+        <details id="listingFormDetails">
+<summary style="cursor:pointer;"><h2 style="display:inline;"><i class="fa-solid fa-plus"></i> <span id="formTitle">إضافة عرض جديد</span></h2></summary>
 
         <form id="listingForm" onsubmit="return saveListing(event)">
           <div class="form-grid" id="formFields"></div>
