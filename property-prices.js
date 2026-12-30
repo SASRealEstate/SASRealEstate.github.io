@@ -1,10 +1,14 @@
 function propertyPrices(item){
-  const rentOnly = item.offerType === "إيجار";
+  const type = item.offerType || "بيع";
+  const rentOnly = type === "إيجار";
+  const sale = !rentOnly;
+  const rent = type === "إيجار" || type === "بيع وإيجار";
+  const legacyRent = rentOnly && !Object.prototype.hasOwnProperty.call(item, "rentPrice") && !Object.prototype.hasOwnProperty.call(item, "rentAsking");
   return {
-    asking: rentOnly ? "" : (item.asking || ""),
-    price: rentOnly ? "" : (item.price || ""),
-    rentAsking: item.rentAsking || (rentOnly ? item.asking : "") || "",
-    rentPrice: item.rentPrice || (rentOnly ? item.price : "") || ""
+    asking: sale ? (item.asking || "") : "",
+    price: sale ? (item.price || "") : "",
+    rentAsking: rent ? (item.rentAsking || (legacyRent ? item.asking : "") || "") : "",
+    rentPrice: rent ? (item.rentPrice || (legacyRent ? item.price : "") || "") : ""
   };
 }
 function propertyPriceLines(item){

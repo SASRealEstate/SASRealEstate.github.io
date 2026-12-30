@@ -24,3 +24,35 @@ if (typeof CATEGORIES !== "undefined") {
     return originalEditListing(docId, data);
   };
 }
+
+function syncPropertyPriceFields(){
+  if (!["buildings", "lands"].includes(currentCategory)) return;
+  const type = document.getElementById("f_offerType")?.value || "بيع";
+  const sale = type !== "إيجار";
+  const rent = type !== "بيع";
+  for (const [key, visible] of [["asking",sale],["price",sale],["rentAsking",rent],["rentPrice",rent]]){
+    const field = document.getElementById("field_" + key);
+    if (field) field.style.display = visible ? "" : "none";
+  }
+}
+const renderPropertyPriceForm = renderFormFields;
+renderFormFields = function(){
+  const result = renderPropertyPriceForm.apply(this, arguments);
+  syncPropertyPriceFields();
+  return result;
+};
+const editPropertyPriceForm = editListing;
+editListing = function(){
+  const result = editPropertyPriceForm.apply(this, arguments);
+  syncPropertyPriceFields();
+  return result;
+};
+const resetPropertyPriceForm = resetForm;
+resetForm = function(){
+  const result = resetPropertyPriceForm.apply(this, arguments);
+  syncPropertyPriceFields();
+  return result;
+};
+document.addEventListener("change", event => {
+  if (event.target.id === "f_offerType") syncPropertyPriceFields();
+});
