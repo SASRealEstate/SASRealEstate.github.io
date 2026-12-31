@@ -553,10 +553,7 @@ button{ cursor:pointer; border:none; }
           <button type="button" class="btn-import" style="margin-inline-start:8px;" onclick="migrateOwnerIds()"><i class="fa-solid fa-arrows-rotate"></i> إصلاح الأرقام تلقائيًا</button>
         </div>
 
-        <div id="legacyLinksWarning" style="display:none; margin-bottom:14px; padding:12px 16px; background:#fff3cd; border:1px solid #ffe08a; border-radius:10px; font-size:.85rem; color:#7a5b00;">
-          ⚠️ يوجد <span id="legacyLinksCount">0</span> مالك لديه عقارات مرتبطة بالطريقة القديمة.
-          <button type="button" class="btn-import" style="margin-inline-start:8px;" onclick="migrateOwnerPropertyLinks()"><i class="fa-solid fa-link"></i> ربط العقارات تلقائيًا</button>
-        </div>
+
 
         <input type="text" id="ownerSearchInput" placeholder="ابحث بالاسم، الجوال، أو رقم العرض (رقم دقيق - مثال: 8)" style="margin-bottom:12px;">
 
@@ -645,7 +642,7 @@ button{ cursor:pointer; border:none; }
     <div id="bankRepsSection" style="display:none;">
 
       <div class="panel">
-        <h2><i class="fa-solid fa-user-tie"></i> <span id="bankRepFormTitle">إضافة ممثل بنك</span></h2>
+        <details id="bankRepFormDetails"><summary style="cursor:pointer;"><h2 style="display:inline;"><i class="fa-solid fa-user-tie"></i> <span id="bankRepFormTitle">إضافة ممثل بنك</span></h2></summary>
 
         <form id="bankRepForm" onsubmit="return saveBankRep(event)">
           <div class="form-grid">
@@ -674,6 +671,7 @@ button{ cursor:pointer; border:none; }
 
           <div id="bankRepFormStatus" class="status-msg"></div>
         </form>
+</details>
       </div>
 
       <div class="panel">
@@ -4067,6 +4065,8 @@ async function sendRequestToBanks(docId, d){
 <script src="rental-thumbnail-admin.js?v=d6e8df0e9d73"></script>
 <script src="office-xlsx.js?v=1"></script>
 <script src="office-data-export.js?v=2"></script>
+<script src="commercial-rent-types.js"></script>
+<script src="rent-type-dashboard.js"></script>
 <script src="property-prices.js"></script>
 <script src="lands-dashboard-label.js"></script>
 <script src="property-subtabs.js"></script>

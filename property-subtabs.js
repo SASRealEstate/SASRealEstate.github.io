@@ -8,6 +8,19 @@
   let selected = "all";
   const originalTabs = renderTabs;
   const originalTable = renderListingsTable;
+  const originalReset = resetForm;
+  function applyOfferTypeDefault(){
+    if (!["buildings", "lands"].includes(currentCategory) || editingDocId) return;
+    const field = document.getElementById("f_offerType");
+    if (!field) return;
+    field.value = selected === "all" ? "بيع" : selected;
+    syncPropertyPriceFields();
+  }
+  resetForm = function(){
+    const result = originalReset.apply(this, arguments);
+    applyOfferTypeDefault();
+    return result;
+  };
 
   function renderPropertyTabs(){
     if (category !== currentCategory){
@@ -27,6 +40,7 @@
       button.setAttribute("aria-pressed", String(selected === key));
       button.addEventListener("click", () => {
         selected = key;
+        applyOfferTypeDefault();
         renderPropertyTabs();
         renderListingsTable(lastDocs);
       });

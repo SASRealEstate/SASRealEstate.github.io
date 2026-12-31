@@ -102,3 +102,9 @@ resetBrokerForm = function(){
   document.getElementById("b_authUid").value = "";
   return result;
 };
+
+const editBankRepWithDetails = editBankRep;
+editBankRep = function(){
+  document.getElementById("bankRepFormDetails").open = true;
+  return editBankRepWithDetails.apply(this, arguments);
+};
