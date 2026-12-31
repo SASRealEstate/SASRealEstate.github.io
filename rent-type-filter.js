@@ -6,7 +6,7 @@
   const label = document.createElement("label"); label.htmlFor = "filterPropertyType";
   const select = document.createElement("select"); select.id = "filterPropertyType";
   field.append(label, select); wrapper.prepend(field);
-  const types = ["غرفة عمال","بدروم","شقة","استوديو","دور","ملحق","رووف","دوبلكس","تاون هاوس","توين فيلا","فيلا مستقلة","قصر","شاليه","منزل شعبي","عمارة سكنية","مجمع سكني", ...Object.keys(COMMERCIAL_RENT_TYPES)];
+  const types = ["غرفة عمال","بدروم","شقة","استوديو","دور","ملحق","رووف","دوبلكس","تاون هاوس","توين فيلا","فيلا مستقلة","قصر","شاليه","منزل شعبي","عمارة سكنية","مجمع سكني"];
   function labels(){
     const value = select.value; const en = getLang() === "en";
     label.textContent = en ? "Property type" : "نوع العقار";

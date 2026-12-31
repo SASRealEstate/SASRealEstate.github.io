@@ -1,4 +1,4 @@
-const rentPropertyTypeField = CATEGORIES.rent.fields.find(field => field.key === "type");
-if (rentPropertyTypeField){
-  rentPropertyTypeField.options = Array.from(new Set([...rentPropertyTypeField.options, ...Object.keys(COMMERCIAL_RENT_TYPES)]));
+const buildingPropertyTypeField = CATEGORIES.buildings.fields.find(field => field.key === "type");
+if (buildingPropertyTypeField){
+  buildingPropertyTypeField.options = Array.from(new Set([...buildingPropertyTypeField.options, ...Object.keys(COMMERCIAL_RENT_TYPES)]));
 }
